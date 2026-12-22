@@ -2,78 +2,79 @@
   <title>Contribution Activity — 384 contributions</title>
   <defs>
     <linearGradient id="abg-light" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F6F3FD"/>
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F2EDE4"/>
     </linearGradient>
     <linearGradient id="lineGrad-light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.5"/>
-      <stop offset="48%" stop-color="#6D28D9"/>
-      <stop offset="82%" stop-color="#0284C7"/>
-      <stop offset="100%" stop-color="#059669"/>
+      <stop offset="0%" stop-color="#A63A1F" stop-opacity="0.55"/>
+      <stop offset="46%" stop-color="#C85028"/>
+      <stop offset="78%" stop-color="#A67C37"/>
+      <stop offset="100%" stop-color="#2E6E58"/>
     </linearGradient>
     <linearGradient id="areaGrad-light" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.18"/>
-      <stop offset="55%" stop-color="#0284C7" stop-opacity="0.058"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#C85028" stop-opacity="0.17"/>
+      <stop offset="60%" stop-color="#A67C37" stop-opacity="0.043"/>
+      <stop offset="100%" stop-color="#FAF8F4" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="chartClip-light">
-      <rect x="44" y="92" width="832" height="116"/>
+      <rect x="46" y="92" width="828" height="116"/>
     </clipPath>
     <clipPath id="barClip-light">
-      <rect x="46" y="240" width="828" height="4.5" rx="2.25"/>
+      <rect x="48" y="240" width="824" height="4.5" rx="2.25"/>
     </clipPath>
     <style>
       .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
       .pulse-now {
-        transform-origin: 874.00px 126.65px;
+        transform-origin: 872.00px 126.65px;
         animation: nowPing 2.4s ease-in-out infinite;
       }
       @keyframes nowPing {
-        0%, 100% { transform: scale(1); opacity: 0.7; }
+        0%, 100% { transform: scale(1); opacity: 0.72; }
         50% { transform: scale(2.2); opacity: 0; }
       }
     </style>
   </defs>
 
-  <rect x="1" y="1" width="918" height="280" rx="20" fill="url(#abg-light)" stroke="#DDD5F0" stroke-width="1.1"/>
+  <rect x="1" y="1" width="918" height="280" rx="20" fill="url(#abg-light)" stroke="#D7D0C3" stroke-width="1.1"/>
 
   <!-- Top Minimal Metrics -->
-  <text x="46" y="52" class="sans" font-size="28" font-weight="750" letter-spacing="-0.8" fill="#0E0B1A">384</text><text x="46" y="70" class="mono" font-size="9.6" letter-spacing="0.8" fill="#7C7494">CONTRIBUTIONS · 12M</text><text x="250" y="52" class="sans" font-size="28" font-weight="750" letter-spacing="-0.8" fill="#6D28D9">90</text><text x="250" y="70" class="mono" font-size="9.6" letter-spacing="0.8" fill="#7C7494">ACTIVE DAYS</text><text x="454" y="52" class="sans" font-size="28" font-weight="750" letter-spacing="-0.8" fill="#0284C7">9d</text><text x="454" y="70" class="mono" font-size="9.6" letter-spacing="0.8" fill="#7C7494">BEST STREAK</text><text x="658" y="52" class="sans" font-size="28" font-weight="750" letter-spacing="-0.8" fill="#059669">42</text><text x="658" y="70" class="mono" font-size="9.6" letter-spacing="0.8" fill="#7C7494">PEAK DAY</text>
-  <text x="874" y="50" class="mono" font-size="9.5" letter-spacing="1.0" text-anchor="end" fill="#7C7494">WEEKLY MOMENTUM</text>
-  <text x="874" y="66" class="mono" font-size="9.2" text-anchor="end" fill="#7C7494">2026-12-22 17:53 UTC</text>
+  <text x="48" y="52" class="sans" font-size="28" font-weight="750" letter-spacing="-0.8" fill="#161513">384</text><text x="48" y="70" class="mono" font-size="9.5" letter-spacing="0.9" fill="#827C72">CONTRIBUTIONS · 12M</text><text x="244" y="52" class="sans" font-size="28" font-weight="750" letter-spacing="-0.8" fill="#C85028">90</text><text x="244" y="70" class="mono" font-size="9.5" letter-spacing="0.9" fill="#827C72">ACTIVE DAYS</text><text x="440" y="52" class="sans" font-size="28" font-weight="750" letter-spacing="-0.8" fill="#A67C37">9d</text><text x="440" y="70" class="mono" font-size="9.5" letter-spacing="0.9" fill="#827C72">BEST STREAK</text><text x="636" y="52" class="sans" font-size="28" font-weight="750" letter-spacing="-0.8" fill="#2E6E58">42</text><text x="636" y="70" class="mono" font-size="9.5" letter-spacing="0.9" fill="#827C72">PEAK DAY</text>
+  <text x="872" y="50" class="mono" font-size="9.4" letter-spacing="1.1" text-anchor="end" fill="#827C72">WEEKLY MOMENTUM</text>
+  <text x="872" y="66" class="mono" font-size="9.2" text-anchor="end" fill="#827C72">synced 2026-12-22</text>
 
   <!-- Subtle Horizontal Guides -->
-  <line x1="46" y1="208.0" x2="874" y2="208.0" stroke="#EBE5F7" stroke-width="1" stroke-dasharray="2 6"/><line x1="46" y1="161.0" x2="874" y2="161.0" stroke="#EBE5F7" stroke-width="1" stroke-dasharray="2 6"/><line x1="46" y1="114.0" x2="874" y2="114.0" stroke="#EBE5F7" stroke-width="1" stroke-dasharray="2 6"/>
+  <line x1="48" y1="161.0" x2="872" y2="161.0" stroke="#E5DFD3" stroke-width="1" stroke-dasharray="2 6"/><line x1="48" y1="114.0" x2="872" y2="114.0" stroke="#E5DFD3" stroke-width="1" stroke-dasharray="2 6"/><line x1="48" y1="208.0" x2="872" y2="208.0" stroke="#D7D0C3" stroke-width="1"/>
 
-  <!-- Smooth Cubic Area Curve + Glowing Line -->
+  <!-- Smooth Cubic Area Curve + Copper-to-Sage Line -->
   <g clip-path="url(#chartClip-light)">
-    <path d="M 46.00 208.00 C 48.65 207.10, 56.62 203.78, 61.92 202.58 C 67.23 201.37, 72.54 199.87, 77.85 200.77 C 83.15 201.67, 88.46 206.79, 93.77 208.00 C 99.08 209.21, 104.38 208.00, 109.69 208.00 C 115.00 208.00, 120.31 208.90, 125.62 208.00 C 130.92 207.10, 136.23 202.58, 141.54 202.58 C 146.85 202.58, 152.15 207.10, 157.46 208.00 C 162.77 208.90, 168.08 208.60, 173.38 208.00 C 178.69 207.40, 184.00 204.38, 189.31 204.38 C 194.62 204.38, 199.92 207.40, 205.23 208.00 C 210.54 208.60, 215.85 208.00, 221.15 208.00 C 226.46 208.00, 231.77 208.00, 237.08 208.00 C 242.38 208.00, 247.69 208.00, 253.00 208.00 C 258.31 208.00, 263.62 208.00, 268.92 208.00 C 274.23 208.00, 279.54 208.60, 284.85 208.00 C 290.15 207.40, 295.46 204.38, 300.77 204.38 C 306.08 204.38, 311.38 208.30, 316.69 208.00 C 322.00 207.70, 327.31 203.78, 332.62 202.58 C 337.92 201.37, 343.23 199.87, 348.54 200.77 C 353.85 201.67, 359.15 206.79, 364.46 208.00 C 369.77 209.21, 375.08 208.00, 380.38 208.00 C 385.69 208.00, 391.00 208.60, 396.31 208.00 C 401.62 207.40, 406.92 204.38, 412.23 204.38 C 417.54 204.38, 422.85 207.40, 428.15 208.00 C 433.46 208.60, 438.77 208.00, 444.08 208.00 C 449.38 208.00, 454.69 208.30, 460.00 208.00 C 465.31 207.70, 470.62 206.19, 475.92 206.19 C 481.23 206.19, 486.54 210.11, 491.85 208.00 C 497.15 205.89, 502.46 204.38, 507.77 193.54 C 513.08 182.69, 518.38 142.02, 523.69 142.92 C 529.00 143.83, 534.31 198.06, 539.62 198.96 C 544.92 199.87, 550.23 152.87, 555.54 148.35 C 560.85 143.83, 566.15 161.90, 571.46 171.85 C 576.77 181.79, 582.08 202.58, 587.38 208.00 C 592.69 213.42, 598.00 211.92, 603.31 204.38 C 608.62 196.85, 613.92 177.87, 619.23 162.81 C 624.54 147.74, 629.85 110.08, 635.15 114.00 C 640.46 117.92, 645.77 174.86, 651.08 186.31 C 656.38 197.76, 661.69 180.88, 667.00 182.69 C 672.31 184.50, 677.62 197.46, 682.92 197.15 C 688.23 196.85, 693.54 181.19, 698.85 180.88 C 704.15 180.58, 709.46 195.95, 714.77 195.35 C 720.08 194.74, 725.38 176.37, 730.69 177.27 C 736.00 178.17, 741.31 195.95, 746.62 200.77 C 751.92 205.59, 757.23 204.99, 762.54 206.19 C 767.85 207.40, 773.15 207.70, 778.46 208.00 C 783.77 208.30, 789.08 208.00, 794.38 208.00 C 799.69 208.00, 805.00 211.62, 810.31 208.00 C 815.62 204.38, 820.92 194.74, 826.23 186.31 C 831.54 177.87, 836.85 159.19, 842.15 157.38 C 847.46 155.58, 852.77 180.58, 858.08 175.46 C 863.38 170.34, 871.35 134.79, 874.00 126.65 L 874.00 208.00 L 46.00 208.00 Z" fill="url(#areaGrad-light)"/>
-    <path id="curve-light" d="M 46.00 208.00 C 48.65 207.10, 56.62 203.78, 61.92 202.58 C 67.23 201.37, 72.54 199.87, 77.85 200.77 C 83.15 201.67, 88.46 206.79, 93.77 208.00 C 99.08 209.21, 104.38 208.00, 109.69 208.00 C 115.00 208.00, 120.31 208.90, 125.62 208.00 C 130.92 207.10, 136.23 202.58, 141.54 202.58 C 146.85 202.58, 152.15 207.10, 157.46 208.00 C 162.77 208.90, 168.08 208.60, 173.38 208.00 C 178.69 207.40, 184.00 204.38, 189.31 204.38 C 194.62 204.38, 199.92 207.40, 205.23 208.00 C 210.54 208.60, 215.85 208.00, 221.15 208.00 C 226.46 208.00, 231.77 208.00, 237.08 208.00 C 242.38 208.00, 247.69 208.00, 253.00 208.00 C 258.31 208.00, 263.62 208.00, 268.92 208.00 C 274.23 208.00, 279.54 208.60, 284.85 208.00 C 290.15 207.40, 295.46 204.38, 300.77 204.38 C 306.08 204.38, 311.38 208.30, 316.69 208.00 C 322.00 207.70, 327.31 203.78, 332.62 202.58 C 337.92 201.37, 343.23 199.87, 348.54 200.77 C 353.85 201.67, 359.15 206.79, 364.46 208.00 C 369.77 209.21, 375.08 208.00, 380.38 208.00 C 385.69 208.00, 391.00 208.60, 396.31 208.00 C 401.62 207.40, 406.92 204.38, 412.23 204.38 C 417.54 204.38, 422.85 207.40, 428.15 208.00 C 433.46 208.60, 438.77 208.00, 444.08 208.00 C 449.38 208.00, 454.69 208.30, 460.00 208.00 C 465.31 207.70, 470.62 206.19, 475.92 206.19 C 481.23 206.19, 486.54 210.11, 491.85 208.00 C 497.15 205.89, 502.46 204.38, 507.77 193.54 C 513.08 182.69, 518.38 142.02, 523.69 142.92 C 529.00 143.83, 534.31 198.06, 539.62 198.96 C 544.92 199.87, 550.23 152.87, 555.54 148.35 C 560.85 143.83, 566.15 161.90, 571.46 171.85 C 576.77 181.79, 582.08 202.58, 587.38 208.00 C 592.69 213.42, 598.00 211.92, 603.31 204.38 C 608.62 196.85, 613.92 177.87, 619.23 162.81 C 624.54 147.74, 629.85 110.08, 635.15 114.00 C 640.46 117.92, 645.77 174.86, 651.08 186.31 C 656.38 197.76, 661.69 180.88, 667.00 182.69 C 672.31 184.50, 677.62 197.46, 682.92 197.15 C 688.23 196.85, 693.54 181.19, 698.85 180.88 C 704.15 180.58, 709.46 195.95, 714.77 195.35 C 720.08 194.74, 725.38 176.37, 730.69 177.27 C 736.00 178.17, 741.31 195.95, 746.62 200.77 C 751.92 205.59, 757.23 204.99, 762.54 206.19 C 767.85 207.40, 773.15 207.70, 778.46 208.00 C 783.77 208.30, 789.08 208.00, 794.38 208.00 C 799.69 208.00, 805.00 211.62, 810.31 208.00 C 815.62 204.38, 820.92 194.74, 826.23 186.31 C 831.54 177.87, 836.85 159.19, 842.15 157.38 C 847.46 155.58, 852.77 180.58, 858.08 175.46 C 863.38 170.34, 871.35 134.79, 874.00 126.65" fill="none" stroke="url(#lineGrad-light)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Travelling Light Comet Riding the Real Contribution Curve -->
-    <circle r="7.5" fill="#059669" opacity="0.28">
-      <animateMotion dur="6.8s" repeatCount="indefinite" rotate="auto">
+    <path d="M48.0 208.0C50.6 207.1 58.6 203.8 63.8 202.6C69.1 201.4 74.4 199.9 79.7 200.8C85.0 201.7 90.3 206.8 95.5 208.0C100.8 209.2 106.1 208.0 111.4 208.0C116.7 208.0 121.9 208.9 127.2 208.0C132.5 207.1 137.8 202.6 143.1 202.6C148.4 202.6 153.6 207.1 158.9 208.0C164.2 208.9 169.5 208.6 174.8 208.0C180.1 207.4 185.3 204.4 190.6 204.4C195.9 204.4 201.2 207.4 206.5 208.0C211.7 208.6 217.0 208.0 222.3 208.0C227.6 208.0 232.9 208.0 238.2 208.0C243.4 208.0 248.7 208.0 254.0 208.0C259.3 208.0 264.6 208.0 269.8 208.0C275.1 208.0 280.4 208.6 285.7 208.0C291.0 207.4 296.3 204.4 301.5 204.4C306.8 204.4 312.1 208.3 317.4 208.0C322.7 207.7 327.9 203.8 333.2 202.6C338.5 201.4 343.8 199.9 349.1 200.8C354.4 201.7 359.6 206.8 364.9 208.0C370.2 209.2 375.5 208.0 380.8 208.0C386.1 208.0 391.3 208.6 396.6 208.0C401.9 207.4 407.2 204.4 412.5 204.4C417.7 204.4 423.0 207.4 428.3 208.0C433.6 208.6 438.9 208.0 444.2 208.0C449.4 208.0 454.7 208.3 460.0 208.0C465.3 207.7 470.6 206.2 475.8 206.2C481.1 206.2 486.4 210.1 491.7 208.0C497.0 205.9 502.3 204.4 507.5 193.5C512.8 182.7 518.1 142.0 523.4 142.9C528.7 143.8 533.9 198.1 539.2 199.0C544.5 199.9 549.8 152.9 555.1 148.3C560.4 143.8 565.6 161.9 570.9 171.8C576.2 181.8 581.5 202.6 586.8 208.0C592.1 213.4 597.3 211.9 602.6 204.4C607.9 196.9 613.2 177.9 618.5 162.8C623.7 147.7 629.0 110.1 634.3 114.0C639.6 117.9 644.9 174.9 650.2 186.3C655.4 197.8 660.7 180.9 666.0 182.7C671.3 184.5 676.6 197.5 681.8 197.2C687.1 196.9 692.4 181.2 697.7 180.9C703.0 180.6 708.3 195.9 713.5 195.3C718.8 194.7 724.1 176.4 729.4 177.3C734.7 178.2 739.9 195.9 745.2 200.8C750.5 205.6 755.8 205.0 761.1 206.2C766.4 207.4 771.6 207.7 776.9 208.0C782.2 208.3 787.5 208.0 792.8 208.0C798.1 208.0 803.3 211.6 808.6 208.0C813.9 204.4 819.2 194.7 824.5 186.3C829.7 177.9 835.0 159.2 840.3 157.4C845.6 155.6 850.9 180.6 856.2 175.5C861.4 170.3 869.4 134.8 872.0 126.7 L 872.00 208.00 L 48.00 208.00 Z" fill="url(#areaGrad-light)"/>
+    <path id="curve-light" d="M48.0 208.0C50.6 207.1 58.6 203.8 63.8 202.6C69.1 201.4 74.4 199.9 79.7 200.8C85.0 201.7 90.3 206.8 95.5 208.0C100.8 209.2 106.1 208.0 111.4 208.0C116.7 208.0 121.9 208.9 127.2 208.0C132.5 207.1 137.8 202.6 143.1 202.6C148.4 202.6 153.6 207.1 158.9 208.0C164.2 208.9 169.5 208.6 174.8 208.0C180.1 207.4 185.3 204.4 190.6 204.4C195.9 204.4 201.2 207.4 206.5 208.0C211.7 208.6 217.0 208.0 222.3 208.0C227.6 208.0 232.9 208.0 238.2 208.0C243.4 208.0 248.7 208.0 254.0 208.0C259.3 208.0 264.6 208.0 269.8 208.0C275.1 208.0 280.4 208.6 285.7 208.0C291.0 207.4 296.3 204.4 301.5 204.4C306.8 204.4 312.1 208.3 317.4 208.0C322.7 207.7 327.9 203.8 333.2 202.6C338.5 201.4 343.8 199.9 349.1 200.8C354.4 201.7 359.6 206.8 364.9 208.0C370.2 209.2 375.5 208.0 380.8 208.0C386.1 208.0 391.3 208.6 396.6 208.0C401.9 207.4 407.2 204.4 412.5 204.4C417.7 204.4 423.0 207.4 428.3 208.0C433.6 208.6 438.9 208.0 444.2 208.0C449.4 208.0 454.7 208.3 460.0 208.0C465.3 207.7 470.6 206.2 475.8 206.2C481.1 206.2 486.4 210.1 491.7 208.0C497.0 205.9 502.3 204.4 507.5 193.5C512.8 182.7 518.1 142.0 523.4 142.9C528.7 143.8 533.9 198.1 539.2 199.0C544.5 199.9 549.8 152.9 555.1 148.3C560.4 143.8 565.6 161.9 570.9 171.8C576.2 181.8 581.5 202.6 586.8 208.0C592.1 213.4 597.3 211.9 602.6 204.4C607.9 196.9 613.2 177.9 618.5 162.8C623.7 147.7 629.0 110.1 634.3 114.0C639.6 117.9 644.9 174.9 650.2 186.3C655.4 197.8 660.7 180.9 666.0 182.7C671.3 184.5 676.6 197.5 681.8 197.2C687.1 196.9 692.4 181.2 697.7 180.9C703.0 180.6 708.3 195.9 713.5 195.3C718.8 194.7 724.1 176.4 729.4 177.3C734.7 178.2 739.9 195.9 745.2 200.8C750.5 205.6 755.8 205.0 761.1 206.2C766.4 207.4 771.6 207.7 776.9 208.0C782.2 208.3 787.5 208.0 792.8 208.0C798.1 208.0 803.3 211.6 808.6 208.0C813.9 204.4 819.2 194.7 824.5 186.3C829.7 177.9 835.0 159.2 840.3 157.4C845.6 155.6 850.9 180.6 856.2 175.5C861.4 170.3 869.4 134.8 872.0 126.7" fill="none" stroke="url(#lineGrad-light)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Travelling Signal Comet Along Real Activity Curve -->
+    <circle r="7.2" fill="#C85028" opacity="0.26">
+      <animateMotion dur="7.2s" repeatCount="indefinite" rotate="auto">
         <mpath href="#curve-light"/>
       </animateMotion>
     </circle>
-    <circle r="3" fill="#FFFFFF">
-      <animateMotion dur="6.8s" repeatCount="indefinite" rotate="auto">
+    <circle r="2.8" fill="#161513">
+      <animateMotion dur="7.2s" repeatCount="indefinite" rotate="auto">
         <mpath href="#curve-light"/>
       </animateMotion>
     </circle>
   </g>
 
-  <!-- Latest Week Live Anchor Dot -->
-  <circle cx="874.00" cy="126.65" r="5" fill="none" stroke="#059669" stroke-width="1.4" class="pulse-now"/>
-  <circle cx="874.00" cy="126.65" r="3.8" fill="#059669" stroke="#FFFFFF" stroke-width="1.4"/>
+  <!-- Latest Week Live Anchor -->
+  <circle cx="872.00" cy="126.65" r="5" fill="none" stroke="#2E6E58" stroke-width="1.4" class="pulse-now"/>
+  <circle cx="872.00" cy="126.65" r="3.6" fill="#2E6E58" stroke="#FAF8F4" stroke-width="1.4"/>
 
   <!-- Month Labels -->
-  <text x="46.0" y="226" class="mono" font-size="9.4" fill="#7C7494">Dec</text><text x="109.7" y="226" class="mono" font-size="9.4" fill="#7C7494">Jan</text><text x="173.4" y="226" class="mono" font-size="9.4" fill="#7C7494">Feb</text><text x="237.1" y="226" class="mono" font-size="9.4" fill="#7C7494">Mar</text><text x="300.8" y="226" class="mono" font-size="9.4" fill="#7C7494">Apr</text><text x="364.5" y="226" class="mono" font-size="9.4" fill="#7C7494">May</text><text x="428.2" y="226" class="mono" font-size="9.4" fill="#7C7494">Jun</text><text x="491.8" y="226" class="mono" font-size="9.4" fill="#7C7494">Jul</text><text x="555.5" y="226" class="mono" font-size="9.4" fill="#7C7494">Aug</text><text x="635.2" y="226" class="mono" font-size="9.4" fill="#7C7494">Sep</text><text x="698.8" y="226" class="mono" font-size="9.4" fill="#7C7494">Oct</text><text x="762.5" y="226" class="mono" font-size="9.4" fill="#7C7494">Nov</text><text x="842.2" y="226" class="mono" font-size="9.4" fill="#7C7494">Dec</text>
+  <line x1="48.0" y1="208.0" x2="48.0" y2="212.0" stroke="#D7D0C3" stroke-width="1"/><text x="48.0" y="226" class="mono" font-size="9.4" fill="#827C72">Dec</text><line x1="111.4" y1="208.0" x2="111.4" y2="212.0" stroke="#D7D0C3" stroke-width="1"/><text x="111.4" y="226" class="mono" font-size="9.4" fill="#827C72">Jan</text><line x1="174.8" y1="208.0" x2="174.8" y2="212.0" stroke="#D7D0C3" stroke-width="1"/><text x="174.8" y="226" class="mono" font-size="9.4" fill="#827C72">Feb</text><line x1="238.2" y1="208.0" x2="238.2" y2="212.0" stroke="#D7D0C3" stroke-width="1"/><text x="238.2" y="226" class="mono" font-size="9.4" fill="#827C72">Mar</text><line x1="301.5" y1="208.0" x2="301.5" y2="212.0" stroke="#D7D0C3" stroke-width="1"/><text x="301.5" y="226" class="mono" font-size="9.4" fill="#827C72">Apr</text><line x1="364.9" y1="208.0" x2="364.9" y2="212.0" stroke="#D7D0C3" stroke-width="1"/><text x="364.9" y="226" class="mono" font-size="9.4" fill="#827C72">May</text><line x1="428.3" y1="208.0" x2="428.3" y2="212.0" stroke="#D7D0C3" stroke-width="1"/><text x="428.3" y="226" class="mono" font-size="9.4" fill="#827C72">Jun</text><line x1="491.7" y1="208.0" x2="491.7" y2="212.0" stroke="#D7D0C3" stroke-width="1"/><text x="491.7" y="226" class="mono" font-size="9.4" fill="#827C72">Jul</text><line x1="555.1" y1="208.0" x2="555.1" y2="212.0" stroke="#D7D0C3" stroke-width="1"/><text x="555.1" y="226" class="mono" font-size="9.4" fill="#827C72">Aug</text><line x1="634.3" y1="208.0" x2="634.3" y2="212.0" stroke="#D7D0C3" stroke-width="1"/><text x="634.3" y="226" class="mono" font-size="9.4" fill="#827C72">Sep</text><line x1="697.7" y1="208.0" x2="697.7" y2="212.0" stroke="#D7D0C3" stroke-width="1"/><text x="697.7" y="226" class="mono" font-size="9.4" fill="#827C72">Oct</text><line x1="761.1" y1="208.0" x2="761.1" y2="212.0" stroke="#D7D0C3" stroke-width="1"/><text x="761.1" y="226" class="mono" font-size="9.4" fill="#827C72">Nov</text><line x1="840.3" y1="208.0" x2="840.3" y2="212.0" stroke="#D7D0C3" stroke-width="1"/><text x="840.3" y="226" class="mono" font-size="9.4" fill="#827C72">Dec</text>
 
-  <!-- Quiet Bottom Language Hairline -->
+  <!-- Bottom Language Proportion Hairline -->
   <g clip-path="url(#barClip-light)">
-    <rect x="46" y="240" width="828" height="4.5" fill="#EFEAF9"/>
-    <rect x="46.00" y="240" width="402.21" height="4.5" fill="#A855F7"/><rect x="448.21" y="240" width="297.51" height="4.5" fill="#38BDF8"/><rect x="745.73" y="240" width="66.58" height="4.5" fill="#FBBF24"/><rect x="812.30" y="240" width="36.05" height="4.5" fill="#F472B6"/><rect x="848.35" y="240" width="25.65" height="4.5" fill="#64748B"/>
+    <rect x="48" y="240" width="824" height="4.5" fill="#E9E3D8"/>
+    <rect x="48.00" y="240" width="400.27" height="4.5" fill="#C85028"/><rect x="448.27" y="240" width="296.08" height="4.5" fill="#2E6E58"/><rect x="744.35" y="240" width="66.26" height="4.5" fill="#B38336"/><rect x="810.60" y="240" width="35.88" height="4.5" fill="#A63A1F"/><rect x="846.48" y="240" width="25.52" height="4.5" fill="#9A9387"/>
   </g>
-  <circle cx="49.5" cy="260" r="2.8" fill="#A855F7"/><text x="57" y="263.2" class="mono" font-size="9.8" fill="#4A4361">Python <tspan fill="#7C7494">48.6%</tspan></text><circle cx="187.5" cy="260" r="2.8" fill="#38BDF8"/><text x="195" y="263.2" class="mono" font-size="9.8" fill="#4A4361">TypeScript <tspan fill="#7C7494">35.9%</tspan></text><circle cx="325.5" cy="260" r="2.8" fill="#FBBF24"/><text x="333" y="263.2" class="mono" font-size="9.8" fill="#4A4361">JavaScript <tspan fill="#7C7494">8.0%</tspan></text><circle cx="463.5" cy="260" r="2.8" fill="#F472B6"/><text x="471" y="263.2" class="mono" font-size="9.8" fill="#4A4361">HTML <tspan fill="#7C7494">4.4%</tspan></text><circle cx="601.5" cy="260" r="2.8" fill="#64748B"/><text x="609" y="263.2" class="mono" font-size="9.8" fill="#4A4361">Other <tspan fill="#7C7494">3.1%</tspan></text>
+  <rect x="48" y="257" width="6.5" height="6.5" rx="1.2" fill="#C85028"/><text x="60" y="263.4" class="mono" font-size="9.8" fill="#545048">Python <tspan fill="#827C72">48.6%</tspan></text><rect x="190" y="257" width="6.5" height="6.5" rx="1.2" fill="#2E6E58"/><text x="202" y="263.4" class="mono" font-size="9.8" fill="#545048">TypeScript <tspan fill="#827C72">35.9%</tspan></text><rect x="332" y="257" width="6.5" height="6.5" rx="1.2" fill="#B38336"/><text x="344" y="263.4" class="mono" font-size="9.8" fill="#545048">JavaScript <tspan fill="#827C72">8.0%</tspan></text><rect x="474" y="257" width="6.5" height="6.5" rx="1.2" fill="#A63A1F"/><text x="486" y="263.4" class="mono" font-size="9.8" fill="#545048">HTML <tspan fill="#827C72">4.4%</tspan></text><rect x="616" y="257" width="6.5" height="6.5" rx="1.2" fill="#9A9387"/><text x="628" y="263.4" class="mono" font-size="9.8" fill="#545048">Other <tspan fill="#827C72">3.1%</tspan></text>
+  <text x="872" y="263.4" class="mono" font-size="9.0" letter-spacing="0.8" text-anchor="end" fill="#827C72">BY SOURCE BYTES</text>
 </svg>

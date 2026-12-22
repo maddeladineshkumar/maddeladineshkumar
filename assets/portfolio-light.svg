@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 76" width="920" height="76" role="img" aria-label="Portfolio — mdinesh.online">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 74" width="920" height="74" role="img" aria-label="Portfolio — mdinesh.online">
   <title>mdinesh.online</title>
   <defs>
     <linearGradient id="pbg-light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="50%" stop-color="#F6F3FD"/>
-      <stop offset="100%" stop-color="#FFFFFF"/>
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="50%" stop-color="#F2EDE4"/>
+      <stop offset="100%" stop-color="#FAF8F4"/>
     </linearGradient>
     <linearGradient id="pglint-light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#0284C7" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#C85028" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#D9772B" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#2E6E58" stop-opacity="0"/>
     </linearGradient>
     <style>
       .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
-      .p-arrow { animation: nudge 2.5s ease-in-out infinite; }
+      .p-arrow { animation: nudge 2.6s ease-in-out infinite; }
       @keyframes nudge {
         0%, 100% { transform: translate(0, 0); }
         50% { transform: translate(3.5px, -2.5px); }
@@ -22,7 +22,7 @@
       .p-glint {
         stroke-dasharray: 180 1820;
         stroke-dashoffset: 2000;
-        animation: pSlide 8s linear infinite;
+        animation: pSlide 8.5s linear infinite;
       }
       @keyframes pSlide {
         to { stroke-dashoffset: 0; }
@@ -30,16 +30,16 @@
     </style>
   </defs>
 
-  <rect x="1" y="1" width="918" height="74" rx="18" fill="url(#pbg-light)" stroke="#DDD5F0" stroke-width="1.1"/>
-  <rect x="1" y="1" width="918" height="74" rx="18" fill="none" stroke="url(#pglint-light)" stroke-width="1.4" class="p-glint"/>
+  <rect x="1" y="1" width="918" height="72" rx="18" fill="url(#pbg-light)" stroke="#D7D0C3" stroke-width="1.1"/>
+  <rect x="1" y="1" width="918" height="72" rx="18" fill="none" stroke="url(#pglint-light)" stroke-width="1.35" class="p-glint"/>
 
-  <text x="36" y="42" class="mono" font-size="10.2" letter-spacing="1.6" fill="#7C7494">PORTFOLIO</text>
-  <line x1="126" y1="27" x2="126" y2="49" stroke="#DDD5F0" stroke-width="1"/>
-  <text x="148" y="43.5" class="sans" font-size="17" font-weight="600" fill="#0E0B1A">mdinesh.online</text>
+  <text x="36" y="41" class="mono" font-size="10" letter-spacing="1.8" fill="#827C72">PORTFOLIO</text>
+  <line x1="128" y1="26" x2="128" y2="48" stroke="#D7D0C3" stroke-width="1"/>
+  <text x="150" y="42.5" class="sans" font-size="17" font-weight="600" fill="#161513">mdinesh.online</text>
 
-  <text x="844" y="42.5" class="mono" font-size="11.5" font-weight="500" letter-spacing="0.6" text-anchor="end" fill="#6D28D9">Explore</text>
+  <text x="844" y="41.5" class="mono" font-size="11.2" font-weight="500" letter-spacing="0.8" text-anchor="end" fill="#C85028">Explore</text>
   <g class="p-arrow">
-    <line x1="860" y1="44" x2="872" y2="32" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round"/>
-    <polyline points="864 32 872 32 872 40" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="860" y1="43" x2="872" y2="31" stroke="#2E6E58" stroke-width="1.8" stroke-linecap="round"/>
+    <polyline points="864 31 872 31 872 39" fill="none" stroke="#2E6E58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
