@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 148" width="900" height="148" role="img" aria-label="Core engineering focus areas">
+  <title>Engineering Focus</title>
+  <defs>
+    <linearGradient id="fbg-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F7F5FC"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+      .p1 { animation: blinkNode 2.6s ease-in-out infinite; }
+      .p2 { animation: blinkNode 2.6s ease-in-out 0.85s infinite; }
+      .p3 { animation: blinkNode 2.6s ease-in-out 1.7s infinite; }
+      @keyframes blinkNode {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+      }
+      .bar1 { animation: barPulse 3.2s ease-in-out infinite; transform-origin: left center; }
+      .bar2 { animation: barPulse 3.2s ease-in-out 0.6s infinite; transform-origin: left center; }
+      .bar3 { animation: barPulse 3.2s ease-in-out 1.2s infinite; transform-origin: left center; }
+      @keyframes barPulse {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.38; }
+      }
+      .edgeFlow {
+        stroke-dasharray: 6 12;
+        animation: dashMove 3.2s linear infinite;
+      }
+      @keyframes dashMove {
+        to { stroke-dashoffset: -36; }
+      }
+    </style>
+  </defs>
+
+  <!-- Card 1: AI & Applied ML -->
+  <g>
+    <rect x="0.75" y="0.75" width="288.5" height="146.5" rx="14" fill="url(#fbg-light)" stroke="#DDD6F0" stroke-width="1.2"/>
+    <text x="22" y="34" class="mono" font-size="10.2" letter-spacing="1.1" fill="#6D28D9">01 // FOCUS</text>
+    <!-- Mini Animated Neural Graph -->
+    <g transform="translate(216, 18)">
+      <line x1="6" y1="6" x2="26" y2="14" stroke="#7C3AED" stroke-width="1" opacity="0.5" class="edgeFlow"/>
+      <line x1="6" y1="22" x2="26" y2="14" stroke="#7C3AED" stroke-width="1" opacity="0.5" class="edgeFlow"/>
+      <line x1="26" y1="14" x2="46" y2="8" stroke="#6D28D9" stroke-width="1" opacity="0.55" class="edgeFlow"/>
+      <line x1="26" y1="14" x2="46" y2="20" stroke="#6D28D9" stroke-width="1" opacity="0.55" class="edgeFlow"/>
+      <circle cx="6" cy="6" r="2.7" fill="#6D28D9" class="p1"/>
+      <circle cx="6" cy="22" r="2.7" fill="#7C3AED" class="p2"/>
+      <circle cx="26" cy="14" r="3.2" fill="#110E1C" class="p2"/>
+      <circle cx="46" cy="8" r="2.7" fill="#6D28D9" class="p3"/>
+      <circle cx="46" cy="20" r="2.7" fill="#0284C7" class="p1"/>
+    </g>
+    <text x="22" y="70" class="sans" font-size="16" font-weight="650" fill="#110E1C">AI &amp; Applied ML</text>
+    <text x="22" y="96" class="sans" font-size="12.5" fill="#4D4663">Modeling, computer vision, rigorous</text>
+    <text x="22" y="114" class="sans" font-size="12.5" fill="#4D4663">evaluation &amp; uncertainty-aware inference.</text>
+    <line x1="22" y1="131" x2="66" y2="131" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- Card 2: Full-Stack Systems -->
+  <g transform="translate(305, 0)">
+    <rect x="0.75" y="0.75" width="288.5" height="146.5" rx="14" fill="url(#fbg-light)" stroke="#DDD6F0" stroke-width="1.2"/>
+    <text x="22" y="34" class="mono" font-size="10.2" letter-spacing="1.1" fill="#0284C7">02 // FOCUS</text>
+    <!-- Mini Animated Stack Layers -->
+    <g transform="translate(220, 18)">
+      <rect x="0" y="2" width="44" height="5" rx="2.5" fill="#0284C7" class="bar1"/>
+      <rect x="6" y="12" width="38" height="5" rx="2.5" fill="#0284C7" opacity="0.7" class="bar2"/>
+      <rect x="12" y="22" width="32" height="5" rx="2.5" fill="#6D28D9" opacity="0.75" class="bar3"/>
+    </g>
+    <text x="22" y="70" class="sans" font-size="16" font-weight="650" fill="#110E1C">Full-Stack Systems</text>
+    <text x="22" y="96" class="sans" font-size="12.5" fill="#4D4663">TypeScript, React, Python APIs, Docker</text>
+    <text x="22" y="114" class="sans" font-size="12.5" fill="#4D4663">&amp; tactile, high-craft web interfaces.</text>
+    <line x1="22" y1="131" x2="66" y2="131" stroke="#0284C7" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+  </g>
+
+  <!-- Card 3: Algorithmic Engineering -->
+  <g transform="translate(610, 0)">
+    <rect x="0.75" y="0.75" width="289.25" height="146.5" rx="14" fill="url(#fbg-light)" stroke="#DDD6F0" stroke-width="1.2"/>
+    <text x="22" y="34" class="mono" font-size="10.2" letter-spacing="1.1" fill="#059669">03 // FOCUS</text>
+    <!-- Mini Animated Binary Tree -->
+    <g transform="translate(220, 18)">
+      <line x1="24" y1="5" x2="11" y2="16" stroke="#059669" stroke-width="1" opacity="0.55"/>
+      <line x1="24" y1="5" x2="37" y2="16" stroke="#059669" stroke-width="1" opacity="0.55"/>
+      <line x1="11" y1="16" x2="4" y2="26" stroke="#7B7391" stroke-width="0.9" opacity="0.55"/>
+      <line x1="11" y1="16" x2="18" y2="26" stroke="#059669" stroke-width="1" opacity="0.7"/>
+      <line x1="37" y1="16" x2="30" y2="26" stroke="#7B7391" stroke-width="0.9" opacity="0.55"/>
+      <line x1="37" y1="16" x2="44" y2="26" stroke="#7B7391" stroke-width="0.9" opacity="0.55"/>
+      <circle cx="24" cy="5" r="2.8" fill="#059669" class="p1"/>
+      <circle cx="11" cy="16" r="2.6" fill="#059669" class="p2"/>
+      <circle cx="37" cy="16" r="2.6" fill="#7B7391"/>
+      <circle cx="4" cy="26" r="2.1" fill="#7B7391"/>
+      <circle cx="18" cy="26" r="2.7" fill="#110E1C" class="p3"/>
+      <circle cx="30" cy="26" r="2.1" fill="#7B7391"/>
+      <circle cx="44" cy="26" r="2.1" fill="#7B7391"/>
+    </g>
+    <text x="22" y="70" class="sans" font-size="16" font-weight="650" fill="#110E1C">Algorithmic Engineering</text>
+    <text x="22" y="96" class="sans" font-size="12.5" fill="#4D4663">Java OOP, data structures, systems</text>
+    <text x="22" y="114" class="sans" font-size="12.5" fill="#4D4663">thinking &amp; clean software architecture.</text>
+    <line x1="22" y1="131" x2="66" y2="131" stroke="#059669" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+  </g>
+</svg>
