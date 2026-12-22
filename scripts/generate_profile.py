@@ -63,7 +63,7 @@ def fetch_graphql(token: str) -> dict:
 
 def fetch_languages(token: str) -> dict[str, int]:
     req = urllib.request.Request(
-        "https://api.github.com/user/repos?per_page=100&affiliation=owner&type=all",
+        "https://api.github.com/user/repos?per_page=100&affiliation=owner",
         headers={
             "Authorization": f"bearer {token}",
             "Accept": "application/vnd.github+json",
