@@ -392,17 +392,6 @@ def build_hero(mode: str) -> str:
       <stop offset="100%" stop-color="{t['brass']}" stop-opacity="0.45"/>
     </linearGradient>
 
-    <linearGradient id="scanBeam-{mode}" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0"/>
-      <stop offset="35%" stop-color="{t['accent_hi']}" stop-opacity="0.72"/>
-      <stop offset="72%" stop-color="{t['accent']}" stop-opacity="0.48"/>
-      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="scanTrail-{mode}" x1="100%" y1="0%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
-    </linearGradient>
-
     <linearGradient id="edgeGlint-{mode}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0"/>
       <stop offset="38%" stop-color="{t['accent']}" stop-opacity="0.95"/>
@@ -443,16 +432,6 @@ def build_hero(mode: str) -> str:
       .sans {{ font-family: {SANS}; }}
       .mono {{ font-family: {MONO}; }}
 
-      .lidar-scan {{
-        animation: sweepTerrain 9.5s cubic-bezier(0.42, 0, 0.58, 1) -4.2s infinite;
-      }}
-      @keyframes sweepTerrain {{
-        0% {{ transform: translateX(486px); opacity: 0; }}
-        10% {{ opacity: 0.9; }}
-        90% {{ opacity: 0.9; }}
-        100% {{ transform: translateX(904px); opacity: 0; }}
-      }}
-
       .glint-edge {{
         stroke-dasharray: 240 2300;
         stroke-dashoffset: 2540;
@@ -479,20 +458,9 @@ def build_hero(mode: str) -> str:
     <rect x="0" y="0" width="920" height="356" fill="url(#sageGlow-{mode})"/>
     <rect x="0" y="0" width="920" height="356" fill="url(#hdots-{mode})" mask="url(#hdotsMask-{mode})"/>
 
-    <!-- Fine Top-Right Coordinate Frame -->
-    <text x="876" y="34" class="mono" font-size="9.4" letter-spacing="1.2" text-anchor="end" fill="{t['text_3']}">ELEV // FIELD 01</text>
-    <line x1="762" y1="42" x2="876" y2="42" stroke="{t['border']}" stroke-width="1"/>
-
     <!-- Right-Side Animated Perspective Topographic Ridge Surface -->
     <g mask="url(#terrainMask-{mode})">
       {terrain_svg}
-
-      <!-- Sweeping Copper LiDAR Scan Beam -->
-      <g class="lidar-scan">
-        <rect x="-46" y="54" width="46" height="232" fill="url(#scanTrail-{mode})"/>
-        <line x1="0" y1="54" x2="0" y2="286" stroke="url(#scanBeam-{mode})" stroke-width="1.2"/>
-        <polygon points="0,286 -3.5,292 3.5,292" fill="{t['accent']}" opacity="0.9"/>
-      </g>
     </g>
 
     <!-- Quiet Architectural Bottom Hairline -->
