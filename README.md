@@ -18,11 +18,11 @@
 
 <!-- PORTFOLIO:START -->
 <br />
-<a href="https://itsdinesh.online">
+<a href="https://mdinesh.online">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio-light.svg" />
-    <img alt="Portfolio — itsdinesh.online" src="./assets/portfolio-dark.svg" width="100%" />
+    <img alt="Portfolio — mdinesh.online" src="./assets/portfolio-dark.svg" width="100%" />
   </picture>
 </a>
 <!-- PORTFOLIO:END -->
@@ -34,7 +34,7 @@
 <br />
 
 <sub>
-  <a href="https://itsdinesh.online">Portfolio</a>
+  <a href="https://mdinesh.online">Portfolio</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://www.linkedin.com/in/maddeladineshkumar/">LinkedIn</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;

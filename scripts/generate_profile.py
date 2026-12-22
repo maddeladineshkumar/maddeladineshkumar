@@ -703,8 +703,8 @@ def build_activity(stats: dict, langs: dict[str, int], updated_label: str, mode:
 
 def build_portfolio(mode: str) -> str:
     t = tokens(mode)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 76" width="920" height="76" role="img" aria-label="Portfolio — itsdinesh.online">
-  <title>itsdinesh.online</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 76" width="920" height="76" role="img" aria-label="Portfolio — mdinesh.online">
+  <title>mdinesh.online</title>
   <defs>
     <linearGradient id="pbg-{mode}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{t['bg0']}"/>
@@ -740,7 +740,7 @@ def build_portfolio(mode: str) -> str:
 
   <text x="36" y="42" class="mono" font-size="10.2" letter-spacing="1.6" fill="{t['text_3']}">PORTFOLIO</text>
   <line x1="126" y1="27" x2="126" y2="49" stroke="{t['border']}" stroke-width="1"/>
-  <text x="148" y="43.5" class="sans" font-size="17" font-weight="600" fill="{t['text_1']}">itsdinesh.online</text>
+  <text x="148" y="43.5" class="sans" font-size="17" font-weight="600" fill="{t['text_1']}">mdinesh.online</text>
 
   <text x="844" y="42.5" class="mono" font-size="11.5" font-weight="500" letter-spacing="0.6" text-anchor="end" fill="{t['violet_soft']}">Explore</text>
   <g class="p-arrow">
