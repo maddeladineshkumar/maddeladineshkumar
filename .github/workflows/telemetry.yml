@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: telemetry-sync
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -27,14 +31,14 @@ jobs:
           GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
         run: python3 scripts/generate_profile.py
 
-      - name: Commit updated SVGs if data changed
+      - name: Commit updated SVGs only when data changed
         run: |
-          if [[ -n "$(git status --porcelain assets/ data/)" ]]; then
+          if [[ -n "$(git status --porcelain data/)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add assets/activity-dark.svg assets/activity-light.svg data/contrib_calendar.json data/languages.json
             git commit -m "chore(activity): sync live contributions"
             git push
           else
-            echo "Activity unchanged; skipping commit."
+            echo "No new contributions or language changes; skipping commit."
           fi

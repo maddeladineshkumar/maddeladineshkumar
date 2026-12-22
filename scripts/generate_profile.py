@@ -92,7 +92,7 @@ def fetch_languages(token: str) -> dict[str, int]:
             langs = json.loads(lresp.read().decode("utf-8"))
         for k, v in langs.items():
             totals[k] = totals.get(k, 0) + int(v)
-    return dict(sorted(totals.items(), key=lambda kv: -kv[1]))
+    return dict(sorted(totals.items(), key=lambda kv: (-kv[1], kv[0])))
 
 
 def load_data() -> tuple[dict, dict[str, int], str]:
