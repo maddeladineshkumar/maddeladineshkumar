@@ -22,10 +22,15 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
-  <img alt="Contribution heatmap and language footprint" src="./assets/telemetry-dark.svg" width="100%" />
+  <img alt="Contribution metrics and language footprint" src="./assets/telemetry-dark.svg" width="100%" />
 </picture>
 
 <!-- SNAKE:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/maddeladineshkumar/maddeladineshkumar/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/maddeladineshkumar/maddeladineshkumar/output/github-contribution-grid-snake.svg" />
+  <img alt="Animated contribution graph snake" src="https://raw.githubusercontent.com/maddeladineshkumar/maddeladineshkumar/output/github-contribution-grid-snake-dark.svg" width="100%" />
+</picture>
 <!-- SNAKE:END -->
 
 <br />

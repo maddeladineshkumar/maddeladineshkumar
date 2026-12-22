@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Generate telemetry-dark.svg and telemetry-light.svg from real GitHub contribution data.
+"""Generate telemetry-dark.svg and telemetry-light.svg (compact KPI + language strip).
 
-In GitHub Actions, set GH_STATS_TOKEN (PAT with read:user + repo) to keep private
-contributions and full language breakdown live. Without GH_STATS_TOKEN, the script
-preserves the existing richer cached snapshot rather than overwriting with partial data.
+Designed to pair cleanly with the animated contribution snake SVG (generated nightly
+by .github/workflows/snake.yml) without duplicating the 53-week grid.
 """
 
 from __future__ import annotations
 
-import datetime as dt
 import json
 import os
 import urllib.request
@@ -59,7 +57,7 @@ def fetch_graphql(token: str) -> dict:
 
 def fetch_languages(token: str) -> dict[str, int]:
     req = urllib.request.Request(
-        f"https://api.github.com/user/repos?per_page=100&affiliation=owner&type=all",
+        "https://api.github.com/user/repos?per_page=100&affiliation=owner&type=all",
         headers={
             "Authorization": f"bearer {token}",
             "Accept": "application/vnd.github+json",
@@ -117,8 +115,7 @@ def load_data() -> tuple[dict, dict[str, int]]:
 
 def compute_stats(cal_json: dict) -> dict:
     cal = cal_json["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    weeks = cal["weeks"]
-    days = [d for w in weeks for d in w["contributionDays"]]
+    days = [d for w in cal["weeks"] for d in w["contributionDays"]]
     active_days = sum(1 for d in days if d["contributionCount"] > 0)
 
     longest = cur = 0
@@ -130,28 +127,15 @@ def compute_stats(cal_json: dict) -> dict:
         else:
             cur = 0
 
-    current_streak = 0
-    last_date = days[-1]["date"] if days else ""
-    for d in reversed(days):
-        if d["contributionCount"] > 0:
-            current_streak += 1
-        elif d["date"] == last_date:
-            continue
-        else:
-            break
-
     best_day = max(days, key=lambda x: x["contributionCount"]) if days else {"date": "", "contributionCount": 0}
     return {
         "total": int(cal["totalContributions"]),
-        "weeks": weeks,
-        "days": days,
         "active_days": active_days,
         "longest_streak": longest,
-        "current_streak": current_streak,
         "best_day_count": int(best_day["contributionCount"]),
         "best_day_date": best_day["date"],
         "start_date": days[0]["date"] if days else "",
-        "end_date": last_date,
+        "end_date": days[-1]["date"] if days else "",
     }
 
 
@@ -189,15 +173,10 @@ def theme_colors(mode: str) -> dict:
             "border": "#221D35",
             "border_soft": "#1A1629",
             "text_1": "#F5F3FA",
-            "text_2": "#9E97B3",
             "text_3": "#6D6682",
-            "violet": "#A855F7",
             "violet_soft": "#C084FC",
             "cyan": "#38BDF8",
             "emerald": "#34D399",
-            # Obsidian -> Violet -> Cyan -> Emerald contribution ramp
-            "ramp": ["#141122", "#3B2266", "#6D28D9", "#8B5CF6", "#34D399"],
-            "cell_stroke": "#1C172D",
         }
     return {
         "bg_top": "#FFFFFF",
@@ -206,129 +185,15 @@ def theme_colors(mode: str) -> dict:
         "border": "#DDD6F0",
         "border_soft": "#EAE4F5",
         "text_1": "#110E1C",
-        "text_2": "#4D4663",
         "text_3": "#7B7391",
-        "violet": "#7C3AED",
         "violet_soft": "#6D28D9",
         "cyan": "#0284C7",
         "emerald": "#059669",
-        "ramp": ["#ECE8F6", "#D8C7FC", "#A78BFA", "#7C3AED", "#059669"],
-        "cell_stroke": "#E3DDF1",
     }
-
-
-def level_for_count(count: int, peak: int) -> int:
-    if count <= 0:
-        return 0
-    if count <= 2:
-        return 1
-    if count <= 6:
-        return 2
-    if count <= 14:
-        return 3
-    return 4
 
 
 def render_svg(stats: dict, langs: dict[str, int], mode: str) -> str:
     c = theme_colors(mode)
-    weeks = stats["weeks"][-53:]
-    peak = max((d["contributionCount"] for w in weeks for d in w["contributionDays"]), default=1)
-
-    grid_x = 46
-    grid_y = 104
-    cell = 11.4
-    gap = 3.8
-    step = cell + gap
-
-    # Month labels (prevent overlaps by requiring >= 3 columns spacing)
-    month_labels = []
-    last_month = None
-    last_col = -5
-    for w_idx, w in enumerate(weeks):
-        if not w["contributionDays"]:
-            continue
-        first = dt.date.fromisoformat(w["contributionDays"][0]["date"])
-        m_key = (first.year, first.month)
-        if m_key != last_month and (w_idx - last_col) >= 3:
-            last_month = m_key
-            last_col = w_idx
-            lx = grid_x + w_idx * step
-            month_labels.append(
-                f'<text x="{lx:.1f}" y="{grid_y - 9}" class="mono" font-size="9.2" fill="{c["text_3"]}">{first.strftime("%b")}</text>'
-            )
-
-    # Heatmap cells with subtle staggered shimmer wave across active squares
-    cells = []
-    for w_idx, w in enumerate(weeks):
-        for day in w["contributionDays"]:
-            d_obj = dt.date.fromisoformat(day["date"])
-            # GitHub calendar uses Sunday=0 .. Saturday=6
-            dow = (d_obj.weekday() + 1) % 7
-            cnt = int(day["contributionCount"])
-            lvl = level_for_count(cnt, peak)
-            cx = grid_x + w_idx * step
-            cy = grid_y + dow * step
-            fill = c["ramp"][lvl]
-            stroke_attr = f' stroke="{c["cell_stroke"]}" stroke-width="0.6"' if lvl == 0 else ""
-            title = f"{day['date']}: {cnt} contribution{'s' if cnt != 1 else ''}"
-            anim = ""
-            if lvl >= 2:
-                # Subtle organic shimmer synced by column index (sweeps left-to-right smoothly)
-                delay = f"{(w_idx * 0.09 + dow * 0.05):.2f}s"
-                lo = "0.70" if lvl < 4 else "0.78"
-                anim = f'<animate attributeName="opacity" values="1;{lo};1" dur="5.2s" begin="{delay}" repeatCount="indefinite"/>'
-            cells.append(
-                f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="2.6" fill="{fill}"{stroke_attr}>'
-                f'<title>{title}</title>{anim}</rect>'
-            )
-
-    # Weekday labels on left
-    dow_labels = [
-        (1, "M"),
-        (3, "W"),
-        (5, "F"),
-    ]
-    dow_svg = "\n  ".join(
-        f'<text x="30" y="{grid_y + idx * step + 9.2:.1f}" class="mono" font-size="9" text-anchor="middle" fill="{c["text_3"]}">{lbl}</text>'
-        for idx, lbl in dow_labels
-    )
-
-    # Legend on bottom right of heatmap
-    legend_x = 762
-    legend_y = 217
-    legend_items = [f'<text x="{legend_x - 34}" y="{legend_y + 8.5}" class="mono" font-size="8.8" fill="{c["text_3"]}">Less</text>']
-    for i, col in enumerate(c["ramp"]):
-        legend_items.append(
-            f'<rect x="{legend_x + i * 13}" y="{legend_y}" width="9.5" height="9.5" rx="2" fill="{col}"/>'
-        )
-    legend_items.append(f'<text x="{legend_x + 5 * 13 + 4}" y="{legend_y + 8.5}" class="mono" font-size="8.8" fill="{c["text_3"]}">More</text>')
-
-    # Language stacked bar
-    slices = lang_slices(langs)
-    bar_x = 28
-    bar_y = 246
-    bar_w = 844
-    bar_h = 7.5
-    bar_segs = []
-    legend_segs = []
-    cursor = bar_x
-    for i, (name, pct, col) in enumerate(slices):
-        w_px = max(pct / 100.0 * bar_w, 4.0)
-        if i == len(slices) - 1:
-            w_px = max(bar_x + bar_w - cursor, 2.0)
-        bar_segs.append(
-            f'<rect x="{cursor:.2f}" y="{bar_y}" width="{w_px:.2f}" height="{bar_h}" fill="{col}"/>'
-        )
-        cursor += w_px
-
-        lx = 28 + i * 150
-        legend_segs.append(
-            f'<circle cx="{lx + 4}" cy="272" r="3.4" fill="{col}"/>'
-            f'<text x="{lx + 14}" y="275.5" class="mono" font-size="10.4" fill="{c["text_1"]}">{name} '
-            f'<tspan fill="{c["text_3"]}">{pct:.1f}%</tspan></text>'
-        )
-
-    # Top stat strip (4 real verified metrics)
     kpis = [
         ("CONTRIBUTIONS · 12M", f"{stats['total']:,}", c["text_1"]),
         ("ACTIVE DAYS", f"{stats['active_days']}", c["violet_soft"]),
@@ -338,22 +203,44 @@ def render_svg(stats: dict, langs: dict[str, int], mode: str) -> str:
     kpi_svg = []
     for i, (lbl, val, vcol) in enumerate(kpis):
         x = 28 + i * 214
-        sep = f'<line x1="{x - 16}" y1="30" x2="{x - 16}" y2="66" stroke="{c["border_soft"]}" stroke-width="1"/>' if i > 0 else ""
+        sep = f'<line x1="{x - 16}" y1="24" x2="{x - 16}" y2="62" stroke="{c["border_soft"]}" stroke-width="1"/>' if i > 0 else ""
         kpi_svg.append(
             f'{sep}'
-            f'<text x="{x}" y="38" class="mono" font-size="9.5" letter-spacing="1.0" fill="{c["text_3"]}">{lbl}</text>'
-            f'<text x="{x}" y="66" class="sans" font-size="25" font-weight="700" letter-spacing="-0.6" fill="{vcol}">{val}</text>'
+            f'<text x="{x}" y="34" class="mono" font-size="9.5" letter-spacing="1.0" fill="{c["text_3"]}">{lbl}</text>'
+            f'<text x="{x}" y="62" class="sans" font-size="25" font-weight="700" letter-spacing="-0.6" fill="{vcol}">{val}</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 296" width="900" height="296" role="img" aria-label="Contribution telemetry and language footprint">
-  <title>Contribution Telemetry — {stats['total']} contributions</title>
+    slices = lang_slices(langs)
+    bar_x = 28
+    bar_y = 88
+    bar_w = 844
+    bar_h = 8
+    bar_segs = []
+    legend_segs = []
+    cursor = bar_x
+    for i, (name, pct, col) in enumerate(slices):
+        w_px = max(pct / 100.0 * bar_w, 4.0)
+        if i == len(slices) - 1:
+            w_px = max(bar_x + bar_w - cursor, 2.0)
+        bar_segs.append(f'<rect x="{cursor:.2f}" y="{bar_y}" width="{w_px:.2f}" height="{bar_h}" fill="{col}"/>')
+        cursor += w_px
+
+        lx = 28 + i * 146
+        legend_segs.append(
+            f'<circle cx="{lx + 4}" cy="116" r="3.4" fill="{col}"/>'
+            f'<text x="{lx + 14}" y="119.5" class="mono" font-size="10.4" fill="{c["text_1"]}">{name} '
+            f'<tspan fill="{c["text_3"]}">{pct:.1f}%</tspan></text>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 138" width="900" height="138" role="img" aria-label="Contribution metrics and language footprint">
+  <title>Telemetry — {stats['total']} contributions ({stats['start_date']} to {stats['end_date']})</title>
   <defs>
     <linearGradient id="tbg-{mode}" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="{c['bg_top']}"/>
       <stop offset="100%" stop-color="{c['bg_bot']}"/>
     </linearGradient>
     <clipPath id="barClip-{mode}">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="3.75"/>
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4"/>
     </clipPath>
     <linearGradient id="barShimmer-{mode}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
@@ -363,9 +250,7 @@ def render_svg(stats: dict, langs: dict[str, int], mode: str) -> str:
     <style>
       .sans {{ font-family: {SANS}; }}
       .mono {{ font-family: {MONO}; }}
-      .shimmer {{
-        animation: slideBar 5.5s ease-in-out infinite;
-      }}
+      .shimmer {{ animation: slideBar 5.5s ease-in-out infinite; }}
       @keyframes slideBar {{
         0% {{ transform: translateX(-260px); }}
         100% {{ transform: translateX(920px); }}
@@ -373,32 +258,16 @@ def render_svg(stats: dict, langs: dict[str, int], mode: str) -> str:
     </style>
   </defs>
 
-  <rect x="0.75" y="0.75" width="898.5" height="294.5" rx="16" fill="url(#tbg-{mode})" stroke="{c['border']}" stroke-width="1.2"/>
-
-  <!-- Top KPI Metrics Strip -->
+  <rect x="0.75" y="0.75" width="898.5" height="136.5" rx="16" fill="url(#tbg-{mode})" stroke="{c['border']}" stroke-width="1.2"/>
   {''.join(kpi_svg)}
-  <line x1="26" y1="80" x2="874" y2="80" stroke="{c['border_soft']}" stroke-width="1"/>
-
-  <!-- Month & Weekday Labels -->
-  {''.join(month_labels)}
-  {dow_svg}
-
-  <!-- 53-Week Heatmap Cells -->
-  {''.join(cells)}
-
-  <!-- Date span + Legend -->
-  <text x="{grid_x}" y="226" class="mono" font-size="8.8" fill="{c['text_3']}">{stats['start_date']}  →  {stats['end_date']}  (public + private)</text>
-  {''.join(legend_items)}
-
-  <!-- Language Footprint Bar -->
-  <line x1="26" y1="236" x2="874" y2="236" stroke="{c['border_soft']}" stroke-width="1"/>
+  <line x1="26" y1="74" x2="874" y2="74" stroke="{c['border_soft']}" stroke-width="1"/>
   <g clip-path="url(#barClip-{mode})">
     <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" fill="{c['surface']}"/>
     {''.join(bar_segs)}
     <rect x="{bar_x}" y="{bar_y}" width="180" height="{bar_h}" fill="url(#barShimmer-{mode})" class="shimmer"/>
   </g>
   {''.join(legend_segs)}
-  <text x="872" y="275.5" class="mono" font-size="9.2" text-anchor="end" fill="{c['text_3']}">BY SOURCE BYTES</text>
+  <text x="872" y="119.5" class="mono" font-size="9.2" text-anchor="end" fill="{c['text_3']}">{stats['start_date']} → {stats['end_date']}</text>
 </svg>
 """
 
@@ -406,11 +275,6 @@ def render_svg(stats: dict, langs: dict[str, int], mode: str) -> str:
 def main():
     cal_json, langs = load_data()
     stats = compute_stats(cal_json)
-    print(
-        f"Stats: total={stats['total']}, active_days={stats['active_days']}, "
-        f"longest={stats['longest_streak']}, current={stats['current_streak']}, "
-        f"peak={stats['best_day_count']} ({stats['best_day_date']})"
-    )
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     for mode in ("dark", "light"):
         out = ASSETS_DIR / f"telemetry-{mode}.svg"
