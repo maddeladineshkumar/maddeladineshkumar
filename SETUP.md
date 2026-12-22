@@ -1,27 +1,42 @@
-# Profile Maintenance Guide
+# Profile Setup & Live Sync Guide
 
-This file is not displayed on your GitHub profile page — only `README.md` is rendered there.
+This file is not shown on your GitHub profile page — only `README.md` is rendered there.
 
-## 1. Remove the Portfolio Card Later
-In `README.md`, delete everything between `<!-- PORTFOLIO:START -->` and `<!-- PORTFOLIO:END -->` (inclusive), plus the `Portfolio · ` link at the bottom if you wish.
+## 1. Enable Live Auto-Updates (Including Private Contributions)
+GitHub Actions' built-in `GITHUB_TOKEN` cannot read private repositories, so without a secret this workflow preserves the last full snapshot instead of overwriting it with partial public-only counts.
 
-## 2. Add Future Public Projects
-Place project showcase cards between `<!-- PROJECTS:START -->` and `<!-- PROJECTS:END -->` in `README.md`.
+To turn on **automatic live syncing**:
+1. Create a **classic Personal Access Token** (or fine-grained token) with `read:user` and `repo` (read) scopes.
+2. Add it as a repository secret named **`GH_STATS_TOKEN`** under:
+   **Settings → Secrets and variables → Actions → New repository secret**.
+3. The workflow runs **every 30 minutes** automatically (`cron: "*/30 * * * *"`), and you can also click **Run workflow** manually anytime.
 
-## 3. Keep Private Contributions & Language Stats Auto-Updating
-By default, GitHub Actions' built-in `GITHUB_TOKEN` only sees **public** contributions.
-- `scripts/generate_telemetry.py` preserves the cached `data/contrib_calendar.json` and `data/languages.json` snapshot when `GH_STATS_TOKEN` is not set so your heatmap never downgrades to partial data.
-- To enable automatic daily updates including private contributions:
-  1. Create a fine-grained or classic Personal Access Token with `read:user` and `repo` (read) scope.
-  2. Add it as a repository secret named `GH_STATS_TOKEN` under **Settings → Secrets and variables → Actions**.
-  3. Re-run **Update Profile Telemetry** and **Generate Contribution Snake** from the **Actions** tab.
+### Optional: Instant Update on Every Push to Any Repo
+GitHub only fires `push` events inside the repo you pushed to. If you want an **instant** refresh right after pushing to another repo, drop this 10-line workflow into that repo (with the same `GH_STATS_TOKEN` secret):
 
-## 4. Regenerate Assets Locally
-```bash
-python3 scripts/generate_assets.py
-python3 scripts/generate_telemetry.py
+```yaml
+name: Notify Profile Activity
+on:
+  push:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.GH_STATS_TOKEN }}" \
+            https://api.github.com/repos/maddeladineshkumar/maddeladineshkumar/dispatches \
+            -d '{"event_type":"contribution-pushed"}'
 ```
 
-## 5. Roll Back / Revert
-- Individual changes: `git log --oneline` and `git revert <commit>`.
-- Full revert (profile metadata + optional repo hide/delete): run the local backup script at `/home/dinesh/.gemini/antigravity/scratch/github-profile-backup/revert.sh`.
+## 2. Remove the Portfolio Strip Later
+Delete everything between `<!-- PORTFOLIO:START -->` and `<!-- PORTFOLIO:END -->` in `README.md`.
+
+## 3. Add Future Public Projects
+Place project cards between `<!-- PROJECTS:START -->` and `<!-- PROJECTS:END -->` in `README.md`.
+
+## 4. Revert Everything
+- Undo a commit: `git log --oneline` then `git revert <commit>`.
+- Restore original profile metadata (and optionally hide/delete the repo):
+  `/home/dinesh/.gemini/antigravity/scratch/github-profile-backup/revert.sh`

@@ -1,286 +1,267 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="M. Dinesh Kumar — AI and Data Science Developer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 356" width="920" height="356" role="img" aria-label="M. Dinesh Kumar — AI and Data Science">
   <title>M. Dinesh Kumar — AI &amp; Data Science</title>
   <defs>
-    <linearGradient id="bg-light" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="hbg-light" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F7F5FC"/>
+      <stop offset="55%" stop-color="#F6F3FD"/>
+      <stop offset="100%" stop-color="#FAF8FE"/>
     </linearGradient>
-    <radialGradient id="amb1-light" cx="82%" cy="42%" r="44%">
-      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.08"/>
-      <stop offset="60%" stop-color="#0284C7" stop-opacity="0.033"/>
-      <stop offset="100%" stop-color="#F7F5FC" stop-opacity="0"/>
+
+    <!-- Drifting Molten-Metal Aurora Orbs -->
+    <radialGradient id="aura1-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#4F46E5" stop-opacity="0.056"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="amb2-light" cx="16%" cy="18%" r="42%">
-      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="coreGlow-light" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0.42"/>
-      <stop offset="55%" stop-color="#0284C7" stop-opacity="0.12"/>
+    <radialGradient id="aura2-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.12"/>
+      <stop offset="60%" stop-color="#4F46E5" stop-opacity="0.030"/>
       <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="nameGrad-light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#110E1C"/>
-      <stop offset="62%" stop-color="#110E1C"/>
+    <radialGradient id="aura3-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C026D3" stop-opacity="0.09"/>
+      <stop offset="65%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Liquid-Metal Core Sphere -->
+    <radialGradient id="orbCore-light" cx="36%" cy="32%" r="66%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="22%" stop-color="#6D28D9" stop-opacity="0.95"/>
+      <stop offset="58%" stop-color="#4F46E5" stop-opacity="0.82"/>
+      <stop offset="86%" stop-color="#0284C7" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="ringSilk1-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#6D28D9" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#0284C7" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="ringSilk2-light" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.08"/>
+      <stop offset="45%" stop-color="#0284C7" stop-opacity="0.85"/>
+      <stop offset="78%" stop-color="#C026D3" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ribbon-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#6D28D9" stop-opacity="0.42"/>
+      <stop offset="65%" stop-color="#0284C7" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="nameFill-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0E0B1A"/>
+      <stop offset="66%" stop-color="#0E0B1A"/>
       <stop offset="100%" stop-color="#6D28D9"/>
     </linearGradient>
-    <linearGradient id="glint-light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0"/>
-      <stop offset="40%" stop-color="#7C3AED" stop-opacity="0.95"/>
-      <stop offset="55%" stop-color="#0284C7" stop-opacity="0.95"/>
+    <linearGradient id="edgeGlint-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0"/>
+      <stop offset="42%" stop-color="#6D28D9" stop-opacity="0.95"/>
+      <stop offset="56%" stop-color="#0284C7" stop-opacity="0.95"/>
       <stop offset="70%" stop-color="#059669" stop-opacity="0.5"/>
       <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="sweep-light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0284C7" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.28"/>
-    </linearGradient>
-    <linearGradient id="arcGrad-light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6D28D9"/>
-      <stop offset="50%" stop-color="#0284C7"/>
-      <stop offset="100%" stop-color="#059669"/>
-    </linearGradient>
-    <pattern id="dots-light" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.95" fill="#CFC6E6" opacity="0.65"/>
+
+    <pattern id="hdots-light" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="#C7BCE3" opacity="0.55"/>
     </pattern>
-    <mask id="dotFade-light">
-      <radialGradient id="dotFadeGrad-light" cx="70%" cy="46%" r="58%">
+    <mask id="hdotsMask-light">
+      <radialGradient id="hdm-light" cx="72%" cy="48%" r="58%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-        <stop offset="70%" stop-color="#ffffff" stop-opacity="0.55"/>
-        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1"/>
+        <stop offset="65%" stop-color="#ffffff" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
       </radialGradient>
-      <rect x="0" y="0" width="900" height="300" fill="url(#dotFadeGrad-light)"/>
+      <rect x="0" y="0" width="920" height="356" fill="url(#hdm-light)"/>
     </mask>
-    <clipPath id="cardClip-light">
-      <rect x="1" y="1" width="898" height="298" rx="18"/>
+    <clipPath id="hclip-light">
+      <rect x="1" y="1" width="918" height="354" rx="22"/>
     </clipPath>
+
     <style>
       .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
-      .glint-rect {
-        stroke-dasharray: 220 2180;
-        stroke-dashoffset: 2400;
-        animation: borderRun 9s linear infinite;
+
+      .drift-a { animation: driftA 16s ease-in-out infinite; }
+      .drift-b { animation: driftB 19s ease-in-out infinite; }
+      .drift-c { animation: driftC 14s ease-in-out infinite; }
+      @keyframes driftA {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(-26px, 18px) scale(1.12); }
       }
-      @keyframes borderRun {
-        to { stroke-dashoffset: 0; }
+      @keyframes driftB {
+        0%, 100% { transform: translate(0px, 0px) scale(1.04); }
+        50% { transform: translate(30px, -22px) scale(0.92); }
       }
-      .spin-cw {
-        transform-origin: 730px 126px;
-        animation: spinCW 28s linear infinite;
+      @keyframes driftC {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0.7; }
+        50% { transform: translate(18px, 14px); opacity: 1; }
       }
-      .spin-ccw {
-        transform-origin: 730px 126px;
-        animation: spinCCW 19s linear infinite;
+
+      .orb-breathe {
+        transform-origin: 708px 178px;
+        animation: orbPulse 6s ease-in-out infinite;
       }
-      .spin-fast {
-        transform-origin: 730px 126px;
-        animation: spinCW 9s linear infinite;
+      @keyframes orbPulse {
+        0%, 100% { transform: scale(0.94); opacity: 0.9; }
+        50% { transform: scale(1.06); opacity: 1; }
       }
-      .spin-sweep {
-        transform-origin: 730px 126px;
-        animation: spinCW 7.5s linear infinite;
+
+      .ring-a {
+        transform-origin: 708px 178px;
+        animation: rotCW 18s linear infinite;
       }
-      @keyframes spinCW {
+      .ring-b {
+        transform-origin: 708px 178px;
+        animation: rotCCW 23s linear infinite;
+      }
+      .ring-c {
+        transform-origin: 708px 178px;
+        animation: rotCW 31s linear infinite;
+      }
+      @keyframes rotCW {
         from { transform: rotate(0deg); }
         to { transform: rotate(360deg); }
       }
-      @keyframes spinCCW {
+      @keyframes rotCCW {
         from { transform: rotate(360deg); }
         to { transform: rotate(0deg); }
       }
-      .pulse-dot {
-        transform-origin: 64px 55px;
-        animation: livePulse 2.4s ease-in-out infinite;
+
+      .wave-drift-1 {
+        animation: waveX1 9s ease-in-out infinite;
       }
-      @keyframes livePulse {
+      .wave-drift-2 {
+        animation: waveX2 12s ease-in-out infinite;
+      }
+      @keyframes waveX1 {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(-28px); }
+      }
+      @keyframes waveX2 {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(24px); }
+      }
+
+      .glint-edge {
+        stroke-dasharray: 260 2280;
+        stroke-dashoffset: 2540;
+        animation: edgeFlow 8.5s linear infinite;
+      }
+      @keyframes edgeFlow {
+        to { stroke-dashoffset: 0; }
+      }
+
+      .live-glow {
+        transform-origin: 60px 66px;
+        animation: ping 2.6s ease-in-out infinite;
+      }
+      @keyframes ping {
         0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.4; transform: scale(1.55); }
-      }
-      .node-pulse-a {
-        animation: softBlink 3.6s ease-in-out infinite;
-      }
-      .node-pulse-b {
-        animation: softBlink 4.2s ease-in-out 1.4s infinite;
-      }
-      @keyframes softBlink {
-        0%, 100% { opacity: 0.95; }
-        50% { opacity: 0.25; }
-      }
-      .core-breathe {
-        transform-origin: 730px 126px;
-        animation: breathe 4.2s ease-in-out infinite;
-      }
-      @keyframes breathe {
-        0%, 100% { transform: scale(0.92); opacity: 0.85; }
-        50% { transform: scale(1.08); opacity: 1; }
-      }
-      .arm-swing {
-        transform-origin: 730px 126px;
-        animation: armOsc 8s ease-in-out infinite;
-      }
-      @keyframes armOsc {
-        0%, 100% { transform: rotate(-22deg); }
-        50% { transform: rotate(22deg); }
-      }
-      .arm-elbow {
-        transform-origin: 762px 126px;
-        animation: elbowOsc 5.5s ease-in-out infinite;
-      }
-      @keyframes elbowOsc {
-        0%, 100% { transform: rotate(32deg); }
-        50% { transform: rotate(-38deg); }
+        50% { opacity: 0.3; transform: scale(1.7); }
       }
     </style>
   </defs>
 
-  <g clip-path="url(#cardClip-light)">
-    <!-- Base Obsidian Surface -->
-    <rect x="0" y="0" width="900" height="300" fill="url(#bg-light)"/>
-    <rect x="0" y="0" width="900" height="300" fill="url(#amb1-light)"/>
-    <rect x="0" y="0" width="900" height="300" fill="url(#amb2-light)"/>
-    <rect x="0" y="0" width="900" height="300" fill="url(#dots-light)" mask="url(#dotFade-light)"/>
+  <g clip-path="url(#hclip-light)">
+    <!-- Deep Molten Obsidian Canvas -->
+    <rect x="0" y="0" width="920" height="356" fill="url(#hbg-light)"/>
 
-    <!-- Subtle architectural crosshairs -->
-    <line x1="566" y1="0" x2="566" y2="242" stroke="#E7E2F3" stroke-width="1" stroke-dasharray="3 6" opacity="0.8"/>
-    <line x1="0" y1="242" x2="900" y2="242" stroke="#E7E2F3" stroke-width="1" opacity="0.7"/>
+    <!-- Layered Drifting Aurora Orbs -->
+    <circle cx="710" cy="170" r="245" fill="url(#aura1-light)" class="drift-a"/>
+    <circle cx="520" cy="260" r="210" fill="url(#aura2-light)" class="drift-b"/>
+    <circle cx="140" cy="60" r="190" fill="url(#aura3-light)" class="drift-c"/>
 
-    <!-- Right side: Bespoke Orbital Telemetry & Kinematic Gimbal -->
+    <!-- Subtle Perspective Dot Field -->
+    <rect x="0" y="0" width="920" height="356" fill="url(#hdots-light)" mask="url(#hdotsMask-light)"/>
+
+    <!-- Flowing Harmonic Liquid-Silk Energy Ribbons across Bottom -->
+    <g opacity="0.72">
+      <path d="M -40 318 Q 160 262 340 306 T 720 278 T 980 302" fill="none" stroke="url(#ribbon-light)" stroke-width="1.6" class="wave-drift-1"/>
+      <path d="M -40 330 Q 200 284 410 318 T 780 292 T 980 322" fill="none" stroke="url(#ribbon-light)" stroke-width="1.1" opacity="0.65" class="wave-drift-2"/>
+    </g>
+
+    <!-- Right-side Kinetic Liquid-Metal Orbital Sculpture -->
     <g>
-      <!-- Ambient Core Glow -->
-      <circle cx="730" cy="126" r="94" fill="url(#coreGlow-light)" class="core-breathe"/>
+      <!-- Outer faint halo -->
+      <circle cx="708" cy="178" r="128" fill="none" stroke="rgba(124,58,237,0.20)" stroke-width="0.8"/>
 
-      <!-- Outer Precision Axis Cross -->
-      <line x1="636" y1="126" x2="824" y2="126" stroke="#D5CDE8" stroke-width="1" stroke-dasharray="2 5" opacity="0.75"/>
-      <line x1="730" y1="38" x2="730" y2="214" stroke="#D5CDE8" stroke-width="1" stroke-dasharray="2 5" opacity="0.75"/>
-
-      <!-- Static Outer Hairline Ring -->
-      <circle cx="730" cy="126" r="84" fill="none" stroke="#D5CDE8" stroke-width="1" opacity="0.9"/>
-
-      <!-- Rotating Precision Tick Ring -->
-      <g class="spin-cw">
-        <line x1="800.0" y1="126.0" x2="808.0" y2="126.0" stroke="#6D28D9" stroke-width="1.4" opacity="0.78" stroke-linecap="round"/>
-        <line x1="802.9" y1="138.8" x2="806.8" y2="139.5" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="799.5" y1="151.3" x2="803.3" y2="152.7" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="790.6" y1="161.0" x2="797.5" y2="165.0" stroke="#7B7391" stroke-width="1.4" opacity="0.78" stroke-linecap="round"/>
-        <line x1="786.7" y1="173.6" x2="789.8" y2="176.1" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="777.6" y1="182.7" x2="780.1" y2="185.8" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="765.0" y1="186.6" x2="769.0" y2="193.5" stroke="#7B7391" stroke-width="1.4" opacity="0.78" stroke-linecap="round"/>
-        <line x1="755.3" y1="195.5" x2="756.7" y2="199.3" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="742.8" y1="198.9" x2="743.5" y2="202.8" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="730.0" y1="196.0" x2="730.0" y2="204.0" stroke="#6D28D9" stroke-width="1.4" opacity="0.78" stroke-linecap="round"/>
-        <line x1="717.2" y1="198.9" x2="716.5" y2="202.8" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="704.7" y1="195.5" x2="703.3" y2="199.3" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="695.0" y1="186.6" x2="691.0" y2="193.5" stroke="#7B7391" stroke-width="1.4" opacity="0.78" stroke-linecap="round"/>
-        <line x1="682.4" y1="182.7" x2="679.9" y2="185.8" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="673.3" y1="173.6" x2="670.2" y2="176.1" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="669.4" y1="161.0" x2="662.5" y2="165.0" stroke="#7B7391" stroke-width="1.4" opacity="0.78" stroke-linecap="round"/>
-        <line x1="660.5" y1="151.3" x2="656.7" y2="152.7" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="657.1" y1="138.8" x2="653.2" y2="139.5" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="660.0" y1="126.0" x2="652.0" y2="126.0" stroke="#6D28D9" stroke-width="1.4" opacity="0.78" stroke-linecap="round"/>
-        <line x1="657.1" y1="113.2" x2="653.2" y2="112.5" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="660.5" y1="100.7" x2="656.7" y2="99.3" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="669.4" y1="91.0" x2="662.5" y2="87.0" stroke="#7B7391" stroke-width="1.4" opacity="0.78" stroke-linecap="round"/>
-        <line x1="673.3" y1="78.4" x2="670.2" y2="75.9" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="682.4" y1="69.3" x2="679.9" y2="66.2" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="695.0" y1="65.4" x2="691.0" y2="58.5" stroke="#7B7391" stroke-width="1.4" opacity="0.78" stroke-linecap="round"/>
-        <line x1="704.7" y1="56.5" x2="703.3" y2="52.7" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="717.2" y1="53.1" x2="716.5" y2="49.2" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="730.0" y1="56.0" x2="730.0" y2="48.0" stroke="#6D28D9" stroke-width="1.4" opacity="0.78" stroke-linecap="round"/>
-        <line x1="742.8" y1="53.1" x2="743.5" y2="49.2" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="755.3" y1="56.5" x2="756.7" y2="52.7" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="765.0" y1="65.4" x2="769.0" y2="58.5" stroke="#7B7391" stroke-width="1.4" opacity="0.78" stroke-linecap="round"/>
-        <line x1="777.6" y1="69.3" x2="780.1" y2="66.2" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="786.7" y1="78.4" x2="789.8" y2="75.9" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="790.6" y1="91.0" x2="797.5" y2="87.0" stroke="#7B7391" stroke-width="1.4" opacity="0.78" stroke-linecap="round"/>
-        <line x1="799.5" y1="100.7" x2="803.3" y2="99.3" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-        <line x1="802.9" y1="113.2" x2="806.8" y2="112.5" stroke="#7B7391" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
-      </g>
-
-      <!-- Counter-Rotating Dashed Orbit -->
-      <g class="spin-ccw">
-        <circle cx="730" cy="126" r="62" fill="none" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="12 7 3 7" opacity="0.62"/>
-        <circle cx="792" cy="126" r="3.2" fill="#6D28D9"/>
-        <circle cx="668" cy="126" r="2.2" fill="#0284C7" opacity="0.85"/>
-      </g>
-
-      <!-- Radar / Orbital Sweep Sector -->
-      <g class="spin-sweep">
-        <path d="M 730 126 L 785 126 A 55 55 0 0 0 768.9 87.1 Z" fill="url(#sweep-light)"/>
-        <line x1="730" y1="126" x2="785" y2="126" stroke="#0284C7" stroke-width="1" opacity="0.65"/>
-      </g>
-
-      <!-- Elliptical Inclined Satellite Track -->
-      <ellipse cx="730" cy="126" rx="78" ry="29" fill="none" stroke="#0284C7" stroke-width="1" opacity="0.3" transform="rotate(-22 730 126)"/>
-      <g transform="rotate(-22 730 126)">
-        <circle r="3" fill="#059669">
-          <animateMotion dur="6.4s" repeatCount="indefinite"
-            path="M 652,126 a 78,29 0 1,0 156,0 a 78,29 0 1,0 -156,0"/>
+      <!-- Inclined Orbit Plane 1 + Travelling Luminous Node -->
+      <g transform="rotate(-24 708 178)">
+        <ellipse cx="708" cy="178" rx="126" ry="44" fill="none" stroke="url(#ringSilk1-light)" stroke-width="1.8"/>
+        <circle r="3.8" fill="#0284C7">
+          <animateMotion dur="7.2s" repeatCount="indefinite"
+            path="M 582,178 a 126,44 0 1,0 252,0 a 126,44 0 1,0 -252,0"/>
+        </circle>
+        <circle r="7.5" fill="#0284C7" opacity="0.22">
+          <animateMotion dur="7.2s" repeatCount="indefinite"
+            path="M 582,178 a 126,44 0 1,0 252,0 a 126,44 0 1,0 -252,0"/>
         </circle>
       </g>
 
-      <!-- Inner Gradient Ring + Sweep Envelope Ghost Arc -->
-      <circle cx="730" cy="126" r="44" fill="none" stroke="#D5CDE8" stroke-width="1"/>
-      <path d="M 779 104 A 54 54 0 0 1 779 148" fill="none" stroke="#059669" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.38"/>
-      <g class="spin-fast">
-        <path d="M 730 82 A 44 44 0 0 1 774 126" fill="none" stroke="url(#arcGrad-light)" stroke-width="2" stroke-linecap="round"/>
+      <!-- Inclined Orbit Plane 2 + Travelling Emerald Node -->
+      <g transform="rotate(34 708 178)">
+        <ellipse cx="708" cy="178" rx="112" ry="38" fill="none" stroke="url(#ringSilk2-light)" stroke-width="1.5"/>
+        <circle r="3.2" fill="#059669">
+          <animateMotion dur="9.4s" repeatCount="indefinite"
+            path="M 820,178 a 112,38 0 1,1 -224,0 a 112,38 0 1,1 224,0"/>
+        </circle>
       </g>
 
-      <!-- Articulated 2-Link Kinematic Vector inside Core -->
-      <g class="arm-swing">
-        <line x1="730" y1="126" x2="762" y2="126" stroke="#110E1C" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
-        <g class="arm-elbow">
-          <line x1="762" y1="126" x2="785" y2="126" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" opacity="0.95"/>
-          <circle cx="785" cy="126" r="3" fill="#059669"/>
-          <circle cx="785" cy="126" r="6.5" fill="none" stroke="#059669" stroke-width="0.9" opacity="0.45"/>
-        </g>
-        <circle cx="762" cy="126" r="3.2" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.8"/>
+      <!-- Inclined Orbit Plane 3 (Slow Equatorial Ring) -->
+      <g transform="rotate(-4 708 178)">
+        <ellipse cx="708" cy="178" rx="94" ry="26" fill="none" stroke="rgba(2,132,199,0.24)" stroke-width="1.1" stroke-dasharray="6 7"/>
       </g>
 
-      <!-- Center Origin Pivot -->
-      <circle cx="730" cy="126" r="5.5" fill="#FFFFFF" stroke="#110E1C" stroke-width="1.8"/>
-      <circle cx="730" cy="126" r="2" fill="#6D28D9"/>
+      <!-- Counter-Rotating Precision Inner Arcs -->
+      <g class="ring-a">
+        <path d="M 708 110 A 68 68 0 0 1 776 178" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" opacity="0.88"/>
+        <path d="M 708 246 A 68 68 0 0 1 640 178" fill="none" stroke="#0284C7" stroke-width="1.6" stroke-linecap="round" opacity="0.68"/>
+      </g>
+      <g class="ring-b">
+        <path d="M 652 178 A 56 56 0 0 1 708 122" fill="none" stroke="#059669" stroke-width="1.5" stroke-linecap="round" opacity="0.72"/>
+        <circle cx="764" cy="178" r="2.6" fill="#6D28D9" opacity="0.9"/>
+      </g>
 
-      <!-- Telemetry Corner Readouts (clear of reticle!) -->
-      <text x="588" y="32" class="mono" font-size="9.2" letter-spacing="1.1" fill="#7B7391">SYS // NOMINAL</text>
-      <text x="870" y="32" class="mono" font-size="9.2" letter-spacing="0.7" fill="#7B7391" text-anchor="end">10.90°N  76.90°E</text>
-      <circle cx="592" cy="224" r="2.2" fill="#0284C7" class="node-pulse-b"/>
-      <text x="601" y="227" class="mono" font-size="8.9" letter-spacing="0.85" fill="#7B7391">IST · UTC+05:30</text>
-      <text x="859" y="227" class="mono" font-size="8.9" letter-spacing="0.85" fill="#7B7391" text-anchor="end">VECTOR ACTIVE</text>
-      <circle cx="868" cy="224" r="2.2" fill="#6D28D9" class="node-pulse-a"/>
+      <!-- Floating ambient starlight specks -->
+      <g class="ring-c" opacity="0.7">
+        <circle cx="810" cy="114" r="1.6" fill="#0E0B1A"/>
+        <circle cx="614" cy="248" r="1.5" fill="#6D28D9"/>
+        <circle cx="600" cy="134" r="1.3" fill="#0284C7"/>
+        <circle cx="796" cy="256" r="1.4" fill="#059669"/>
+      </g>
+
+      <!-- Breathing Molten-Metal Core Sphere -->
+      <g class="orb-breathe">
+        <circle cx="708" cy="178" r="42" fill="url(#orbCore-light)"/>
+        <circle cx="708" cy="178" r="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="0.9"/>
+      </g>
     </g>
 
-    <!-- Left Column: Editorial Identity (100% opaque immediately — never invisible on frame 0!) -->
+    <!-- Monumental Editorial Typography (100% opaque immediately) -->
     <g>
-      <!-- Status Pill -->
-      <g>
-        <rect x="46" y="40" width="234" height="30" rx="15" fill="rgba(5,150,105,0.09)" stroke="rgba(5,150,105,0.26)" stroke-width="1"/>
-        <circle cx="64" cy="55" r="3.6" fill="#059669" class="pulse-dot"/>
-        <circle cx="64" cy="55" r="3.6" fill="#059669"/>
-        <text x="78" y="59" class="mono" font-size="10.1" font-weight="600" letter-spacing="1.0" fill="#059669">BUILDING · ETTIMADAI, IN</text>
-      </g>
+      <!-- Eyebrow -->
+      <circle cx="60" cy="66" r="3.4" fill="#6D28D9" class="live-glow"/>
+      <circle cx="60" cy="66" r="3.4" fill="#6D28D9"/>
+      <text x="74" y="70" class="mono" font-size="11.5" font-weight="600" letter-spacing="2.4" fill="#6D28D9">AI &amp; DATA SCIENCE</text>
 
-      <!-- Name & Positioning -->
-      <g>
-        <text x="46" y="128" class="sans" font-size="44" font-weight="700" letter-spacing="-1.2" fill="url(#nameGrad-light)">M. Dinesh Kumar</text>
-        <text x="48" y="162" class="sans" font-size="15.5" font-weight="400" fill="#4D4663">Turning data into <tspan fill="#110E1C" font-weight="600">intelligence</tspan>. Building <tspan fill="#110E1C" font-weight="600">systems that matter</tspan>.</text>
-        <text x="48" y="194" class="mono" font-size="11.2" letter-spacing="0.25" fill="#7B7391">B.Tech · Artificial Intelligence &amp; Data Science · 2025–2029</text>
-        <text x="48" y="214" class="mono" font-size="10.8" letter-spacing="0.2" fill="#7B7391">Amrita Vishwa Vidyapeetham, Coimbatore</text>
-      </g>
+      <!-- Name -->
+      <text x="56" y="156" class="sans" font-size="56" font-weight="800" letter-spacing="-2.0" fill="url(#nameFill-light)">M. Dinesh Kumar</text>
 
-      <!-- Bottom Meta Rail -->
-      <g>
-        <text x="48" y="274" class="mono" font-size="10.6" letter-spacing="1.05" fill="#4D4663">
-          <tspan fill="#6D28D9">●</tspan>  APPLIED AI &amp; ML
-          <tspan dx="18" fill="#0284C7">●</tspan>  FULL-STACK SYSTEMS
-          <tspan dx="18" fill="#059669">●</tspan>  ALGORITHMS &amp; DSA
-        </text>
-        <text x="868" y="274" class="mono" font-size="10.2" letter-spacing="0.8" fill="#7B7391" text-anchor="end">@maddeladineshkumar</text>
-      </g>
+      <!-- Positioning Line -->
+      <text x="58" y="200" class="sans" font-size="18.5" font-weight="400" fill="#4A4361">Turning data into <tspan fill="#0E0B1A" font-weight="650">intelligence</tspan>.</text>
+      <text x="58" y="227" class="sans" font-size="18.5" font-weight="400" fill="#4A4361">Building <tspan fill="#0E0B1A" font-weight="650">systems that matter</tspan>.</text>
+
+      <!-- Clean Metadata Line -->
+      <text x="58" y="272" class="mono" font-size="11.5" letter-spacing="0.4" fill="#7C7494">B.Tech · Amrita Vishwa Vidyapeetham · 2025–2029</text>
+
+      <!-- Quiet Bottom Anchor Rail -->
+      <text x="58" y="322" class="mono" font-size="10.2" letter-spacing="1.2" fill="#7C7494">ETTIMADAI, COIMBATORE  ·  10.90°N 76.90°E</text>
+      <text x="862" y="322" class="mono" font-size="10.2" letter-spacing="0.9" fill="#7C7494" text-anchor="end">@maddeladineshkumar</text>
     </g>
   </g>
 
-  <!-- Crisp Hairline Border + Animated Travelling Specular Glint -->
-  <rect x="1" y="1" width="898" height="298" rx="18" fill="none" stroke="#DDD6F0" stroke-width="1.2"/>
-  <rect x="1" y="1" width="898" height="298" rx="18" fill="none" stroke="url(#glint-light)" stroke-width="1.6" class="glint-rect"/>
+  <!-- Ultra-fine Outer Hairline + Travelling Light Glint -->
+  <rect x="1" y="1" width="918" height="354" rx="22" fill="none" stroke="#DDD5F0" stroke-width="1.1"/>
+  <rect x="1" y="1" width="918" height="354" rx="22" fill="none" stroke="url(#edgeGlint-light)" stroke-width="1.5" class="glint-edge"/>
 </svg>

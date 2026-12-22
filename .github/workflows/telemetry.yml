@@ -1,18 +1,20 @@
-name: Update Profile Telemetry
+name: Update Live Profile Telemetry
 
 on:
   schedule:
-    - cron: "17 2 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [contribution-pushed]
 
 permissions:
   contents: write
 
 jobs:
-  telemetry:
+  update:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout profile repository
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -20,19 +22,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate telemetry SVGs
+      - name: Regenerate live activity SVGs
         env:
           GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
-        run: python3 scripts/generate_telemetry.py
+        run: python3 scripts/generate_profile.py
 
-      - name: Commit updated telemetry if changed
+      - name: Commit updated SVGs if data changed
         run: |
           if [[ -n "$(git status --porcelain assets/ data/)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/telemetry-dark.svg assets/telemetry-light.svg data/contrib_calendar.json data/languages.json
-            git commit -m "chore(telemetry): refresh contribution snapshot"
+            git add assets/activity-dark.svg assets/activity-light.svg data/contrib_calendar.json data/languages.json
+            git commit -m "chore(activity): sync live contributions"
             git push
           else
-            echo "Telemetry unchanged; skipping commit."
+            echo "Activity unchanged; skipping commit."
           fi

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 76" width="920" height="76" role="img" aria-label="Portfolio — itsdinesh.online">
+  <title>itsdinesh.online</title>
+  <defs>
+    <linearGradient id="pbg-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#07050D"/>
+      <stop offset="50%" stop-color="#0C0918"/>
+      <stop offset="100%" stop-color="#07050D"/>
+    </linearGradient>
+    <linearGradient id="pglint-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+      .p-arrow { animation: nudge 2.5s ease-in-out infinite; }
+      @keyframes nudge {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(3.5px, -2.5px); }
+      }
+      .p-glint {
+        stroke-dasharray: 180 1820;
+        stroke-dashoffset: 2000;
+        animation: pSlide 8s linear infinite;
+      }
+      @keyframes pSlide {
+        to { stroke-dashoffset: 0; }
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="918" height="74" rx="18" fill="url(#pbg-dark)" stroke="#241E3B" stroke-width="1.1"/>
+  <rect x="1" y="1" width="918" height="74" rx="18" fill="none" stroke="url(#pglint-dark)" stroke-width="1.4" class="p-glint"/>
+
+  <text x="36" y="42" class="mono" font-size="10.2" letter-spacing="1.6" fill="#6F6888">PORTFOLIO</text>
+  <line x1="126" y1="27" x2="126" y2="49" stroke="#241E3B" stroke-width="1"/>
+  <text x="148" y="43.5" class="sans" font-size="17" font-weight="600" fill="#FFFFFF">itsdinesh.online</text>
+
+  <text x="844" y="42.5" class="mono" font-size="11.5" font-weight="500" letter-spacing="0.6" text-anchor="end" fill="#C084FC">Explore</text>
+  <g class="p-arrow">
+    <line x1="860" y1="44" x2="872" y2="32" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
+    <polyline points="864 32 872 32 872 40" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
