@@ -9,7 +9,7 @@ To turn on **automatic live syncing**:
 1. Create a **classic Personal Access Token** (or fine-grained token) with `read:user` and `repo` (read) scopes.
 2. Add it as a repository secret named **`GH_STATS_TOKEN`** under:
    **Settings → Secrets and variables → Actions → New repository secret**.
-3. The workflow runs **every 30 minutes** automatically (`cron: "*/30 * * * *"`), and you can also click **Run workflow** manually anytime.
+3. The workflow runs **hourly** automatically (`cron: "17 * * * *"` — off the top of the hour to avoid GitHub queue congestion), displays timestamps in **IST**, and only commits when your contributions or languages actually change. You can also click **Run workflow** manually anytime.
 
 ### Optional: Instant Update on Every Push to Any Repo
 GitHub only fires `push` events inside the repo you pushed to. If you want an **instant** refresh right after pushing to another repo, drop this 10-line workflow into that repo (with the same `GH_STATS_TOKEN` secret):

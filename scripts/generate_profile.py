@@ -110,7 +110,10 @@ def load_data() -> tuple[dict, dict[str, int], str]:
         if live_total >= 0:
             cal_path.write_text(json.dumps(live_cal, indent=2) + "\n", encoding="utf-8")
             cached_cal = live_cal
-            updated_label = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+            updated_label = (
+                dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
+                .strftime("%b %d · %I:%M %p IST")
+            )
         try:
             live_langs = fetch_languages(pat)
             if live_langs:
