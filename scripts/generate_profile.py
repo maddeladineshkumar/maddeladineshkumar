@@ -13,6 +13,7 @@ private contribution data and language byte ratios live from GitHub API.
 from __future__ import annotations
 
 import datetime as dt
+import html
 import json
 import math
 import os
@@ -59,20 +60,35 @@ def fetch_graphql(token: str) -> dict:
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        data = json.loads(resp.read().decode("utf-8"))
+    if data.get("errors") or not data.get("data", {}).get("user"):
+        raise RuntimeError(
+            f"GitHub GraphQL error (check GH_STATS_TOKEN validity/expiration): {data.get('errors', data)}"
+        )
+    return data
 
 
 def fetch_languages(token: str) -> dict[str, int]:
-    req = urllib.request.Request(
-        "https://api.github.com/user/repos?per_page=100&affiliation=owner",
-        headers={
-            "Authorization": f"bearer {token}",
-            "Accept": "application/vnd.github+json",
-            "User-Agent": "maddeladineshkumar-profile-v3",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        repos = json.loads(resp.read().decode("utf-8"))
+    repos: list[dict] = []
+    page = 1
+    while True:
+        req = urllib.request.Request(
+            f"https://api.github.com/user/repos?per_page=100&page={page}&affiliation=owner",
+            headers={
+                "Authorization": f"bearer {token}",
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "maddeladineshkumar-profile-v3",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            batch = json.loads(resp.read().decode("utf-8"))
+        if not batch:
+            break
+        repos.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
+
     totals: dict[str, int] = {}
     for repo in repos:
         if repo.get("fork") or repo.get("name", "").lower() == USERNAME.lower():
@@ -556,7 +572,7 @@ def lang_slices(langs: dict[str, int], mode: str) -> list[tuple[str, float, str]
     total = sum(langs.values()) or 1
     major = []
     other_bytes = 0
-    for name, b in sorted(langs.items(), key=lambda kv: -kv[1]):
+    for name, b in sorted(langs.items(), key=lambda kv: (-kv[1], kv[0])):
         pct = b * 100.0 / total
         if pct >= 1.5 and len(major) < 4:
             major.append((name, pct, palette.get(name, palette["CSS"])))
@@ -652,7 +668,7 @@ def build_activity(stats: dict, langs: dict[str, int], updated_label: str, mode:
         gx = 48 + i * 142
         leg.append(
             f'<rect x="{gx}" y="257" width="6.5" height="6.5" rx="1.2" fill="{col}"/>'
-            f'<text x="{gx + 12}" y="263.4" class="mono" font-size="9.8" fill="{t["text_2"]}">{name} <tspan fill="{t["text_3"]}">{pct:.1f}%</tspan></text>'
+            f'<text x="{gx + 12}" y="263.4" class="mono" font-size="9.8" fill="{t["text_2"]}">{html.escape(name)} <tspan fill="{t["text_3"]}">{pct:.1f}%</tspan></text>'
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 282" width="920" height="282" role="img" aria-label="Contribution momentum and activity curve">

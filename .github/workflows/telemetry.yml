@@ -38,6 +38,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add assets/activity-dark.svg assets/activity-light.svg data/contrib_calendar.json data/languages.json
             git commit -m "chore(activity): sync live contributions"
+            git pull --rebase --autostash origin main
             git push
           else
             echo "No new contributions or language changes; skipping commit."
