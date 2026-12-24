@@ -1,13 +1,15 @@
 {
-  "Python": 7536891,
-  "TypeScript": 5414421,
-  "JavaScript": 1214160,
-  "HTML": 656086,
-  "CSS": 332384,
+  "Python": 7650217,
+  "TypeScript": 7129525,
+  "JavaScript": 1333651,
+  "HTML": 734993,
+  "CSS": 479553,
   "TeX": 75300,
   "Java": 39719,
+  "Jupyter Notebook": 19202,
   "PLpgSQL": 9490,
   "Batchfile": 9091,
-  "Jupyter Notebook": 4359,
-  "Dockerfile": 830
+  "Shell": 2392,
+  "Dockerfile": 830,
+  "EJS": 270
 }
