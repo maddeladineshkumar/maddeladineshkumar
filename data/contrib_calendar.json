@@ -3,7 +3,7 @@
     "user": {
       "contributionsCollection": {
         "contributionCalendar": {
-          "totalContributions": 423,
+          "totalContributions": 420,
           "weeks": [
             {
               "contributionDays": [
@@ -775,8 +775,8 @@
                 },
                 {
                   "date": "2026-05-08",
-                  "contributionCount": 4,
-                  "color": "#9be9a8"
+                  "contributionCount": 0,
+                  "color": "#ebedf0"
                 },
                 {
                   "date": "2026-05-09",
@@ -1584,8 +1584,8 @@
                 },
                 {
                   "date": "2026-09-30",
-                  "contributionCount": 1,
-                  "color": "#9be9a8"
+                  "contributionCount": 0,
+                  "color": "#ebedf0"
                 },
                 {
                   "date": "2026-10-01",
@@ -1667,8 +1667,8 @@
                 },
                 {
                   "date": "2026-10-15",
-                  "contributionCount": 1,
-                  "color": "#9be9a8"
+                  "contributionCount": 0,
+                  "color": "#ebedf0"
                 },
                 {
                   "date": "2026-10-16",
@@ -2067,8 +2067,8 @@
                 },
                 {
                   "date": "2026-12-26",
-                  "contributionCount": 0,
-                  "color": "#ebedf0"
+                  "contributionCount": 3,
+                  "color": "#9be9a8"
                 }
               ]
             }
