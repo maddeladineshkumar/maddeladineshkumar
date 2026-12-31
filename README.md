@@ -9,11 +9,11 @@
 
 <br />
 
-<!-- LIVE ACTIVITY CURVE -->
+<!-- WEEKLY ACTIVITY -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg" />
-  <img alt="Contribution momentum and language breakdown" src="./assets/activity-dark.svg" width="100%" />
+  <img alt="Weekly contributions and language breakdown by source bytes" src="./assets/activity-dark.svg" width="100%" />
 </picture>
 
 <!-- PORTFOLIO:START -->
@@ -33,12 +33,10 @@
 
 <br />
 
-<sub>
-  <a href="https://mdinesh.online">Portfolio</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
+<strong>
   <a href="https://www.linkedin.com/in/maddeladineshkumar/">LinkedIn</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="mailto:maddeladineshkumar504@gmail.com">Email</a>
-</sub>
+</strong>
 
 </div>

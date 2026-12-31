@@ -1,45 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 74" width="920" height="74" role="img" aria-label="Portfolio — mdinesh.online">
-  <title>mdinesh.online</title>
-  <defs>
-    <linearGradient id="pbg-dark" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0C0C0B"/>
-      <stop offset="50%" stop-color="#131210"/>
-      <stop offset="100%" stop-color="#0C0C0B"/>
-    </linearGradient>
-    <linearGradient id="pglint-dark" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#E57A44" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#F2A65A" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#6DA38D" stop-opacity="0"/>
-    </linearGradient>
-    <style>
-      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
-      .p-arrow { animation: nudge 2.6s ease-in-out infinite; }
-      @keyframes nudge {
-        0%, 100% { transform: translate(0, 0); }
-        50% { transform: translate(3.5px, -2.5px); }
-      }
-      .p-glint {
-        stroke-dasharray: 180 1820;
-        stroke-dashoffset: 2000;
-        animation: pSlide 8.5s linear infinite;
-      }
-      @keyframes pSlide {
-        to { stroke-dashoffset: 0; }
-      }
-    </style>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 920 76" width="920" height="76" role="img">
+<title>View portfolio at mdinesh.online</title>
+<clipPath id="panel"><rect width="920" height="76" rx="18"/></clipPath>
+<g clip-path="url(#panel)">
+<rect width="920" height="76" fill="#83f2d6"/>
 
-  <rect x="1" y="1" width="918" height="72" rx="18" fill="url(#pbg-dark)" stroke="#2A2824" stroke-width="1.1"/>
-  <rect x="1" y="1" width="918" height="72" rx="18" fill="none" stroke="url(#pglint-dark)" stroke-width="1.35" class="p-glint"/>
+<text x="40" y="47" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#0c1126">mdinesh.online</text>
+<g fill="none" stroke="#0c1126" opacity=".45"><ellipse cx="330" cy="38" rx="18" ry="66" transform="rotate(-52 330 38)"/><ellipse cx="339" cy="38" rx="18" ry="66" transform="rotate(-48 339 38)"/><ellipse cx="348" cy="38" rx="18" ry="66" transform="rotate(-44 348 38)"/><ellipse cx="357" cy="38" rx="18" ry="66" transform="rotate(-40 357 38)"/><ellipse cx="366" cy="38" rx="18" ry="66" transform="rotate(-36 366 38)"/><ellipse cx="375" cy="38" rx="18" ry="66" transform="rotate(-32 375 38)"/><ellipse cx="384" cy="38" rx="18" ry="66" transform="rotate(-28 384 38)"/><ellipse cx="393" cy="38" rx="18" ry="66" transform="rotate(-24 393 38)"/><ellipse cx="402" cy="38" rx="18" ry="66" transform="rotate(-20 402 38)"/><ellipse cx="411" cy="38" rx="18" ry="66" transform="rotate(-16 411 38)"/><ellipse cx="420" cy="38" rx="18" ry="66" transform="rotate(-12 420 38)"/><ellipse cx="429" cy="38" rx="18" ry="66" transform="rotate(-8 429 38)"/><ellipse cx="438" cy="38" rx="18" ry="66" transform="rotate(-4 438 38)"/><ellipse cx="447" cy="38" rx="18" ry="66" transform="rotate(0 447 38)"/><ellipse cx="456" cy="38" rx="18" ry="66" transform="rotate(4 456 38)"/><ellipse cx="465" cy="38" rx="18" ry="66" transform="rotate(8 465 38)"/><ellipse cx="474" cy="38" rx="18" ry="66" transform="rotate(12 474 38)"/><ellipse cx="483" cy="38" rx="18" ry="66" transform="rotate(16 483 38)"/><ellipse cx="492" cy="38" rx="18" ry="66" transform="rotate(20 492 38)"/><ellipse cx="501" cy="38" rx="18" ry="66" transform="rotate(24 501 38)"/><ellipse cx="510" cy="38" rx="18" ry="66" transform="rotate(28 510 38)"/><ellipse cx="519" cy="38" rx="18" ry="66" transform="rotate(32 519 38)"/><ellipse cx="528" cy="38" rx="18" ry="66" transform="rotate(36 528 38)"/><ellipse cx="537" cy="38" rx="18" ry="66" transform="rotate(40 537 38)"/><ellipse cx="546" cy="38" rx="18" ry="66" transform="rotate(44 546 38)"/><ellipse cx="555" cy="38" rx="18" ry="66" transform="rotate(48 555 38)"/><ellipse cx="564" cy="38" rx="18" ry="66" transform="rotate(52 564 38)"/><ellipse cx="573" cy="38" rx="18" ry="66" transform="rotate(56 573 38)"/><ellipse cx="582" cy="38" rx="18" ry="66" transform="rotate(60 582 38)"/><ellipse cx="591" cy="38" rx="18" ry="66" transform="rotate(64 591 38)"/><ellipse cx="600" cy="38" rx="18" ry="66" transform="rotate(68 600 38)"/><ellipse cx="609" cy="38" rx="18" ry="66" transform="rotate(72 609 38)"/><ellipse cx="618" cy="38" rx="18" ry="66" transform="rotate(76 618 38)"/></g>
+<text x="836" y="45" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="end" fill="#0c1126">View portfolio</text>
+<path d="M855 48L875 28M856 28H875V47" stroke="#0c1126" stroke-width="3" fill="none"/>
 
-  <text x="36" y="41" class="mono" font-size="10" letter-spacing="1.8" fill="#706B63">PORTFOLIO</text>
-  <line x1="128" y1="26" x2="128" y2="48" stroke="#2A2824" stroke-width="1"/>
-  <text x="150" y="42.5" class="sans" font-size="17" font-weight="600" fill="#F4F0E8">mdinesh.online</text>
-
-  <text x="844" y="41.5" class="mono" font-size="11.2" font-weight="500" letter-spacing="0.8" text-anchor="end" fill="#E57A44">Explore</text>
-  <g class="p-arrow">
-    <line x1="860" y1="43" x2="872" y2="31" stroke="#6DA38D" stroke-width="1.8" stroke-linecap="round"/>
-    <polyline points="864 31 872 31 872 39" fill="none" stroke="#6DA38D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
+</g>
 </svg>
