@@ -2,6 +2,8 @@
 
 <!-- HERO -->
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/hero-static-dark.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-static-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
   <img alt="M. Dinesh Kumar — AI and Data Science" src="./assets/hero-dark.svg" width="100%" />
@@ -11,6 +13,8 @@
 
 <!-- WEEKLY ACTIVITY -->
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/activity-static-dark.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/activity-static-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg" />
   <img alt="Weekly contributions and language breakdown by source bytes" src="./assets/activity-dark.svg" width="100%" />

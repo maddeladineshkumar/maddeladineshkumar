@@ -178,8 +178,8 @@ ART = ROOT / "art"
 
 def palette(mode):
     if mode == "dark":
-        return "#0c1126", "#f6f7ff", "#b3c0dd", "#75f2d1", "#ad9cff", "#769aff"
-    return "#eef2ff", "#121837", "#445279", "#007660", "#694bc6", "#345fdd"
+        return "#151515", "#fffaf1", "#beb9b3", "#ff5035", "#e8c39c", "#a7bbee"
+    return "#f6f2ea", "#161514", "#57524c", "#cc2d14", "#965600", "#435792"
 
 
 def text(x, y, value, size, color, weight=400, mono=False, anchor="start"):
@@ -191,7 +191,7 @@ def text(x, y, value, size, color, weight=400, mono=False, anchor="start"):
 def panel(title, height, bg, body):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 920 {height}" width="920" height="{height}" role="img">
 <title>{html.escape(title)}</title>
-<clipPath id="panel"><rect width="920" height="{height}" rx="18"/></clipPath>
+<clipPath id="panel"><rect width="920" height="{height}" rx="9"/></clipPath>
 <g clip-path="url(#panel)">
 <rect width="920" height="{height}" fill="{bg}"/>
 {body}
@@ -200,49 +200,38 @@ def panel(title, height, bg, body):
 """
 
 
-def star(x, y, radius, color):
-    return f'<path transform="translate({x} {y}) scale({radius/10})" fill="{color}" d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10"/>'
-
-
-def build_hero(mode):
-    bg, ink, muted, mint, lilac, blue = palette(mode)
+def build_hero(mode, static=False):
+    bg, ink, muted, red, _, _ = palette(mode)
     knot = base64.b64encode((ART / "knot.webp").read_bytes()).decode()
+    still = base64.b64encode((ART / "still.webp").read_bytes()).decode()
+    if static:
+        knot = still
     name = (ART / "name.svgfrag").read_text()
     body = f"""
-<radialGradient id="sky">
-  <stop stop-color="#526cff" stop-opacity=".46"/>
-  <stop offset="1" stop-color="#5555d9" stop-opacity="0"/>
-</radialGradient>
-<ellipse cx="685" cy="162" rx="375" ry="300" fill="url(#sky)"/>
-<g transform="rotate(-23 690 170)" fill="none" stroke="{muted}" stroke-opacity=".37">
-  <ellipse cx="690" cy="170" rx="289" ry="86"/>
-  <ellipse cx="690" cy="170" rx="247" ry="156" stroke-dasharray="2 6"/>
-  <circle cx="460" cy="118" r="4" fill="{mint}" stroke="none"/>
-  <circle cx="907" cy="227" r="5" fill="{lilac}" stroke="none"/>
-</g>
-{star(508,65,10,lilac)}{star(867,258,13,mint)}{star(465,251,5,ink)}
 <style>
-@media (prefers-reduced-motion: no-preference) {{
-  .knot {{ animation: drift 9s ease-in-out infinite; transform-origin: 685px 173px; }}
-  @keyframes drift {{ 50% {{ transform: translateY(-4px) rotate(3deg); }} }}
+.still {{ display:none }}
+@media (prefers-reduced-motion: reduce) {{
+  .spin {{ display:none }}
+  .still {{ display:inline }}
 }}
 </style>
-<image class="knot" x="490" y="21" width="390" height="304" xlink:href="data:image/webp;base64,{knot}"/>
-<g fill="{mint}" transform="translate(53 46)">
-  {''.join(f'<rect x="-1.9" y="-15" width="3.8" height="30" transform="rotate({i*30})"/>' for i in range(6))}
-</g>
-<g letter-spacing="1.6">{text(82,52,"AI & DATA SCIENCE",16,mint,700,True)}</g>
+<circle cx="699" cy="171" r="135" fill="#ff4025"/>
+<image class="spin" x="522" y="1" width="346" height="346" xlink:href="data:image/webp;base64,{knot}"/>
+<image class="still" x="522" y="1" width="346" height="346" xlink:href="data:image/webp;base64,{still}"/>
+<g fill="{red}" transform="translate(46 30) skewX(-22)">
+<path d="M0 0h6v17H0zM10 0h6v17h-6zM20 0h6v17h-6z"/></g>
+<g letter-spacing="1.8">{text(84,45,"AI & DATA SCIENCE",15,ink,600,True)}</g>
 <g fill="{ink}">{name}</g>
-<circle cx="301" cy="215" r="8" fill="{mint}"/>
-{text(42,274,"B.Tech · Amrita Vishwa Vidyapeetham",19,ink,500)}
-{text(42,305,"Coimbatore, India   /   2025–2029",15,muted,400,True)}
+<path stroke="{red}" stroke-width="4" d="M42 208h46"/>
+{text(42,285,"B.Tech · Amrita Vishwa Vidyapeetham",19,ink,500)}
+{text(42,314,"Coimbatore, India   /   2025–2029",15,muted,400,True)}
 """
-    return panel("M. Dinesh Kumar — AI & Data Science", 346, bg, body)
+    return panel("M. Dinesh Kumar — AI & Data Science", 348, bg, body)
 
 
 def lang_slices(langs, mode):
-    _, _, muted, mint, lilac, blue = palette(mode)
-    colors = [mint, lilac, blue, "#ffab91" if mode == "dark" else "#bd4838"]
+    _, _, muted, red, sand, blue = palette(mode)
+    colors = [red, sand, blue, "#c09cce" if mode == "dark" else "#814d90"]
     total = sum(langs.values()) or 1
     major = []
     other_bytes = 0
@@ -257,8 +246,8 @@ def lang_slices(langs, mode):
     return major
 
 
-def build_activity(stats, langs, updated_label, mode):
-    bg, ink, muted, mint, lilac, blue = palette(mode)
+def build_activity(stats, langs, updated_label, mode, static=False):
+    bg, ink, muted, red, sand, blue = palette(mode)
     metrics = [
         (40, stats["total"], "Contributions"),
         (264, stats["active_days"], "Active days"),
@@ -266,30 +255,59 @@ def build_activity(stats, langs, updated_label, mode):
         (694, stats["best_day_count"], "Peak day"),
     ]
     body = f"""
-<linearGradient id="bars" x2="0" y2="1">
-  <stop stop-color="{mint}"/><stop offset=".55" stop-color="{blue}"/>
-  <stop offset="1" stop-color="{lilac}"/>
+<style>
+@media (prefers-reduced-motion: no-preference) {{
+  .trace {{ animation: reveal 1.8s ease-out both }}
+  .pulse {{ animation: scan 8s linear infinite }}
+  .beacon {{ transform-box:fill-box; transform-origin:center; animation: breathe 2.6s ease-out infinite }}
+  @keyframes reveal {{ from {{ stroke-dashoffset: 1000 }} to {{ stroke-dashoffset:0 }} }}
+  @keyframes scan {{ from {{ stroke-dashoffset:95 }} to {{ stroke-dashoffset:-1055 }} }}
+  @keyframes breathe {{ from {{ transform:scale(.6);opacity:.85 }} to {{ transform:scale(2.8);opacity:0 }} }}
+}}
+@media (prefers-reduced-motion: reduce) {{ .pulse {{ display:none }} }}
+</style>
+<linearGradient id="area" x2="0" y2="1">
+  <stop stop-color="{red}" stop-opacity=".48"/>
+  <stop offset="1" stop-color="{red}" stop-opacity=".02"/>
 </linearGradient>
-{text(40,34,"Weekly activity",18,ink,600)}
+{text(40,34,"WEEKLY ACTIVITY",15,ink,600,True)}
 {text(880,33,"Last 12 months  ·  " + updated_label,13,muted,400,True,"end")}
 """
     for x, val, label in metrics:
-        body += text(x, 82, val, 36, mint if x == 40 else ink, 700)
-        body += text(x, 106, label, 16, muted)
+        body += text(x, 85, val, 39, ink, 600)
+        body += text(x, 109, label, 16, muted)
+        if x > 40:
+            body += f'<path d="M{x-30} 58v50" stroke="{muted}" opacity=".3"/>'
     weekly = stats["weekly"]
     peak = max(weekly + [1])
-    step = 840 / max(1, len(weekly))
+    step = 840 / max(1, len(weekly)-1)
     previous = None
+    path = ""
+    for y in (128, 164, 200):
+        body += f'<path d="M40 {y}H880" stroke="{muted}" opacity=".28" stroke-dasharray="2 5"/>'
     for i, (count, date) in enumerate(zip(weekly, stats["week_dates"])):
         x = 40 + i * step
-        height = 4 + 75 * count / peak
-        fill = "url(#bars)" if count else muted
-        body += (f'<rect x="{x:.1f}" y="{196-height:.1f}" width="{step-4:.1f}" '
-                 f'height="{height:.1f}" rx="2" fill="{fill}" opacity="{1 if count else .32}"/>')
-        # Label each month at its first weekly bar.
-        if date and date[:7] != previous and (i > 0 or date[-2:] <= "07") and x < 855:
-            body += text(round(x), 216, dt.date.fromisoformat(date).strftime("%b"), 13, muted, mono=True)
+        y = 200 - 72 * count / peak
+        mid = x - step / 2
+        if i:
+            path += f" C{mid:.1f} {last_y:.1f} {mid:.1f} {y:.1f} {x:.1f} {y:.1f}"
+        else:
+            path = f"M{x} {y:.1f}"
+        last_y = y
+        if date and date[:7] != previous and (i > 0 or date[-2:] <= "07") and x < 862:
+            body += text(round(x), 222, dt.date.fromisoformat(date).strftime("%b"), 13, muted, mono=True)
             previous = date[:7]
+    if path:
+        body += f"""
+<path d="{path} V201H40Z" fill="url(#area)"/>
+<g fill="none" stroke-linecap="round">
+  <path d="{path}" stroke="{red}" stroke-width="2.8" class="trace" pathLength="1000" stroke-dasharray="1000"/>
+  <path d="{path}" stroke="{ink}" stroke-width="3" class="pulse" pathLength="1000" stroke-dasharray="45 1105"/>
+  <path d="{path}" stroke="{red}" stroke-width="7" class="pulse" style="animation-delay:-.306s" pathLength="1000" stroke-dasharray="1 1149"/>
+</g>
+<circle class="beacon" cx="{x}" cy="{y}" r="5" fill="{red}"/>
+<circle cx="{x}" cy="{y}" r="4.5" fill="{red}" stroke="{bg}" stroke-width="1.5"/>
+"""
     slices = lang_slices(langs, mode)
     start = 40
     widths = [len(name) * 8 + 82 for name, _, _ in slices]
@@ -302,17 +320,21 @@ def build_activity(stats, langs, updated_label, mode):
         body += f'<circle cx="{cursor+5}" cy="268" r="5" fill="{color}"/>'
         body += text(cursor+18, 273, f"{name} {pct:.1f}%", 14, ink, 500)
         cursor += width + gap
+    if static:
+        body += "<style>* { animation:none !important } .pulse, .beacon { display:none }</style>"
     return panel("Contributions by week and languages by source bytes", 296, bg, body)
 
 
 def build_portfolio(mode):
-    bg, ink = ("#83f2d6", "#0c1126") if mode == "dark" else ("#172144", "#ffffff")
-    rings = "".join(f'<ellipse cx="{330+i*9}" cy="38" rx="18" ry="66" transform="rotate({i*4-52} {330+i*9} 38)"/>' for i in range(33))
+    bg, ink, muted, red, _, _ = palette(mode)
     body = f"""
-{text(40,47,"mdinesh.online",25,ink,700)}
-<g fill="none" stroke="{ink}" opacity=".45">{rings}</g>
-{text(836,45,"View portfolio",18,ink,600,False,"end")}
-<path d="M855 48L875 28M856 28H875V47" stroke="{ink}" stroke-width="3" fill="none"/>
+<path d="M0 0H920V76H0Z" fill="#ff5035"/>
+{text(40,48,"mdinesh.online",27,"#111111",700)}
+<g fill="#111111" transform="translate(600 0) skewX(-22)">
+{''.join(f'<rect x="{-i*15}" width="{12-i*.55}" height="76"/>' for i in range(21))}
+</g>
+{text(836,45,"View portfolio",18,"#111111",600,False,"end")}
+<path d="M855 48L875 28M856 28H875V47" stroke="#111111" stroke-width="3" fill="none"/>
 """
     return panel("View portfolio at mdinesh.online", 76, bg, body)
 
@@ -329,6 +351,10 @@ def main():
         (ASSETS_DIR / f"hero-{mode}.svg").write_text(build_hero(mode), encoding="utf-8")
         (ASSETS_DIR / f"activity-{mode}.svg").write_text(build_activity(stats, langs, updated_label, mode), encoding="utf-8")
         (ASSETS_DIR / f"portfolio-{mode}.svg").write_text(build_portfolio(mode), encoding="utf-8")
+        (ASSETS_DIR / f"hero-static-{mode}.svg").write_text(build_hero(mode, static=True), encoding="utf-8")
+        (ASSETS_DIR / f"activity-static-{mode}.svg").write_text(
+            build_activity(stats, langs, updated_label, mode, static=True), encoding="utf-8"
+        )
         print(f"Generated {mode} SVGs.")
 
 
